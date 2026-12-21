@@ -127,7 +127,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .line::before { width: 2px; background: currentColor; top: 0; bottom: 23px; }
 .line::after { bottom: 0; width: 20px; height: 20px; border-radius: 50%; border: 2px solid; transition: background .25s; }
 .line:hover::after { background: currentColor; }
-.split { margin-top: clamp(90px, 13vw, 200px); display: grid; grid-template-columns: 1fr 2fr; gap: 32px; }
+.split { margin-top: clamp(90px, 13vw, 200px); display: grid; align-items: start; grid-template-columns: 1fr 2fr; gap: 32px; }
 .split p { font-size: clamp(22px, 2.5vw, 32px); margin-bottom: 34px; }
 .row { display: flex; align-items: center; gap: 20px; font-size: clamp(22px, 2.2vw, 28px); padding-block: 26px; border-bottom: 1px solid var(--rule); }
 .row::after { margin-left: auto; width: 24px; height: 24px; transition: transform .25s; }
@@ -213,12 +213,61 @@ main > .section:first-child { padding-top: clamp(36px, 6vw, 96px); }
   .toolbar nav a { padding-inline: 6px; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   .intro > * { animation: enter .65s ease-out backwards; }
   .intro .action { animation-delay: .13s; }
   .intro .line { animation-delay: .2s; }
   @keyframes enter { from { opacity: 0; transform: translateY(12px); } }
+
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 50%) {
+    .intro:has(.line) h1 {
+      animation: recede ease-in both, enter .65s ease-out backwards;
+      animation-timeline: scroll(root), auto;
+      animation-range: 0px 45svh, normal;
+    }
+    @keyframes recede { to { translate: 0 -40px; opacity: .6; } }
+
+    .intro .line::before, .intro .line::after {
+      animation: retract linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 42svh;
+      transform-origin: bottom;
+    }
+    .intro .line::after { animation-name: fill-ring; }
+    @keyframes retract { to { scale: 1 .18; } }
+    @keyframes fill-ring { to { background-color: currentColor; } }
+
+    #apps-title, .split > h2, .split > div:has(.action), .row, .screenshot-section {
+      animation: enter ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+    .screenshot-section { animation-range: entry 0% entry 25%; }
+    .row:focus-visible, .split > div:focus-within, .screenshot-section:focus-within {
+      animation: none;
+    }
+
+    body:has(.prose) .site-header::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      height: 2px;
+      background: var(--ink);
+      transform-origin: left;
+      animation: reading linear both;
+      animation-timeline: scroll(root);
+    }
+    @keyframes reading { from { scale: 0 1; } to { scale: 1 1; } }
+
+    footer { view-timeline-name: --footer; }
+    .wordmark {
+      animation: signature ease-out both;
+      animation-timeline: --footer;
+      animation-range: entry 0% entry 100%;
+    }
+    @keyframes signature { from { translate: 0 28px; scale: .84; opacity: 0; } }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

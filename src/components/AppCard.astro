@@ -145,4 +145,32 @@ const cover = en && app.slug === 'seureuk' ? 'cover-en' : 'cover';
   @media (max-width: 700px) {
     article { min-height: max(395px, 86vw); }
   }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) and (animation-range: entry 0% entry 50%) {
+      article {
+        view-timeline-name: --card;
+        animation: lift ease-out both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 38%;
+      }
+      @media (min-width: 701px) {
+        article:nth-child(even) { animation-range: entry 5% entry 45%; }
+      }
+      article:focus-within { animation: none; }
+      @keyframes lift {
+        from { opacity: .25; translate: 0 36px; scale: .97; }
+      }
+
+      .photo {
+        scale: 1.08;
+        animation: drift linear both;
+        animation-timeline: --card;
+      }
+      @keyframes drift {
+        from { translate: 0 -3.75%; }
+        to { translate: 0 3.75%; }
+      }
+    }
+  }
 </style>

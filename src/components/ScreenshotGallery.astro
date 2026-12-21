@@ -58,4 +58,17 @@ const headingId = `${app.slug}-screenshots-title`;
   figure { scroll-snap-align: center; }
   figcaption { margin-top: 12px; color: var(--muted); font-size: 15px; }
   figure :global(img) { border-radius: 12px; }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view(inline)) and (animation-range: entry 0% entry 50%) {
+      figure {
+        animation: frame linear both;
+        animation-timeline: view(inline);
+      }
+      @keyframes frame {
+        entry 0%, exit 100% { opacity: .55; scale: .95; }
+        entry 90%, exit 10% { opacity: 1; scale: 1; }
+      }
+    }
+  }
 </style>
