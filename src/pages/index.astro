@@ -5,7 +5,7 @@ import { apps, englishApps, locale, studio } from '../data/apps';
 const { en, base } = locale(Astro.url);
 ---
 
-<SiteLayout title={studio.name} description={en ? 'Discover Seureuk, Picmory, Not Todo, Walk Bingo, VoltiPop and Frep. Find downloads, screenshots and support.' : studio.description} image="/assets/apps/seureuk/cover.webp">
+<SiteLayout title={studio.name} description={en ? 'Discover Seureuk, Picmory, Not Todo, Walk Bingo, VoltiPop and Frep. Find downloads, screenshots and support.' : studio.description} image={en ? '/assets/apps/seureuk/cover-en.webp' : '/assets/apps/seureuk/cover.webp'}>
   <section class="intro wrap">
     <h1>
       {en ? <>

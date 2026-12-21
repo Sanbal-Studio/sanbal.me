@@ -10,15 +10,21 @@ interface Props {
 
 const { en, base } = locale(Astro.url);
 const { app, index } = Astro.props;
+const screenCover = ['seureuk', 'picmory', 'frep'].includes(app.slug);
+const cover = en && app.slug === 'seureuk' ? 'cover-en' : 'cover';
 ---
 
-<article data-app={app.slug}>
+<article data-app={app.slug} class:list={{ screens: screenCover }}>
   <a class="cover" href={`${base}/apps/${app.slug}/`} aria-label={app.name + (en ? ' details' : ' 상세 페이지 보기')}>
-    <img class="photo" src={`/assets/apps/${app.slug}/cover.webp`} alt="" loading={index < 2 ? 'eager' : 'lazy'} />
+    <img class="photo" src={`/assets/apps/${app.slug}/${cover}.webp`} alt="" loading={index < 2 ? 'eager' : 'lazy'} />
     <span class="number" aria-hidden="true">N° — {String(index + 1).padStart(2, '0')}</span>
-    <ResponsiveImage class="icon" src={app.icon} alt="" width="1024" height="1024" widths={[192, 384]} sizes="96px" />
+    {!screenCover && <ResponsiveImage class="icon" src={app.icon} alt="" width="1024" height="1024" widths={[192, 384]} sizes="96px" />}
     <div class="caption">
-      <h3>{app.name}{app.status === 'comingSoon' && <small>{en ? 'Coming soon' : '출시 준비 중'}</small>}</h3>
+      <h3>
+        {screenCover && <ResponsiveImage class="inline-icon" src={app.icon} alt="" width="1024" height="1024" widths={[192, 384]} sizes="34px" />}
+        {app.name}
+        {app.status === 'comingSoon' && <small>{en ? 'Coming soon' : '출시 준비 중'}</small>}
+      </h3>
       <p>{app.tagline}</p>
     </div>
   </a>
@@ -77,6 +83,17 @@ const { app, index } = Astro.props;
     box-shadow: 0 6px 24px #0002;
   }
 
+  .screens .cover::before {
+    background:
+      radial-gradient(ellipse 200px 130px at 24px 20px, #000c, transparent),
+      linear-gradient(to top, #000e, #000a 125px, transparent 225px);
+    backdrop-filter: blur(4px);
+    mask-image:
+      radial-gradient(ellipse 170px 100px at 24px 20px, black 20%, transparent),
+      linear-gradient(to top, black 105px, transparent 215px);
+  }
+  .screens h3 { display: flex; align-items: center; gap: 10px; }
+  .screens :global(.inline-icon) { width: 34px; border-radius: 23%; overflow: hidden; }
   [data-app="not-todo"] .cover :global(.icon) { display: none; }
   [data-app="walk-bingo"] .cover :global(.icon) { top: 33%; }
   [data-app="voltipop"] .cover :global(.icon) { top: 38%; }

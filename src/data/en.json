@@ -69,10 +69,15 @@
   },
   "frep": {
     "name": "Frep",
-    "tagline": "Get to know the lineup before the festival",
-    "summary": "Turn a festival poster or timetable into a schedule and a playlist to explore before the show.",
+    "tagline": "From festival playlists to set times",
+    "summary": "Save a festival, listen to the lineup and check set times by stage. Get a reminder before your favorite artists go on.",
     "alts": [
-      "Saved festivals and the new festival screen"
+      "Browse festivals and preview tracks by artist.",
+      "Check the dates and lineup before saving a festival.",
+      "Find your saved festivals in My.",
+      "Tap a heart to mark the artists you want to see.",
+      "Compare set times by day and stage.",
+      "Preview songs and export a playlist to Apple Music."
     ]
   }
 }

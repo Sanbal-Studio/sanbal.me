@@ -58,10 +58,15 @@ describe('sanbal.me site content contract', () => {
         }
       }
     }
-    for (const [slug, count] of Object.entries({ 'not-todo': 6, 'walk-bingo': 8, voltipop: 6 })) {
+    for (const [slug, count] of Object.entries({ seureuk: 5, frep: 6, 'not-todo': 6, 'walk-bingo': 8, voltipop: 6 })) {
       const app = apps.find(item => item.slug === slug);
       assert.equal(app.status, 'published');
       assert.equal(app.screenshots.length, count);
+      if (slug === 'frep') assert.equal(app.appStoreUrl, 'https://apps.apple.com/kr/app/frep/id6791351095');
+      if (slug === 'seureuk') {
+        assert.equal(copy.seureuk.alts.length, count);
+        assert.ok(exists('public/assets/apps/seureuk/cover-en.webp'));
+      }
       if (slug === 'voltipop') {
         assert.equal(app.appStoreUrl, 'https://apps.apple.com/kr/app/id6848911944');
         assert.equal(copy.voltipop.alts.length, count);

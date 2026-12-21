@@ -20,10 +20,24 @@
       "icon": "/assets/apps/seureuk/icon.png",
       "screenshots": [
         {
-          "src": "/assets/apps/seureuk/settings.png",
-          "alt": "iCloud와 사용 통계 보내기 스위치를 보여주는 스륵 설정 화면 디자인",
-          "width": 402,
-          "height": 874
+          "src": "/assets/apps/seureuk/screenshot_1.png",
+          "alt": "커피값 4,500원을 입력하는 지출 화면"
+        },
+        {
+          "src": "/assets/apps/seureuk/screenshot_2.png",
+          "alt": "월 예산을 150만 원으로 설정하는 화면"
+        },
+        {
+          "src": "/assets/apps/seureuk/screenshot_3.png",
+          "alt": "날짜별 지출과 수입을 보여주는 달력과 거래 내역"
+        },
+        {
+          "src": "/assets/apps/seureuk/screenshot_4.png",
+          "alt": "남은 예산과 입력 버튼이 있는 홈 화면 위젯"
+        },
+        {
+          "src": "/assets/apps/seureuk/screenshot_5.png",
+          "alt": "중고 거래로 받은 4,500원을 수입으로 기록하는 화면"
         }
       ],
       "appStoreUrl": "https://apps.apple.com/kr/app/id6835862875",
@@ -195,19 +209,37 @@
     {
       "slug": "frep",
       "name": "Frep",
-      "status": "comingSoon",
-      "tagline": "페스티벌 예습을 한곳에서 준비해요",
-      "summary": "라인업 포스터나 타임테이블 이미지에서 페스티벌 정보를 정리하고, 공연 전에 들을 예습 플레이리스트를 준비하는 앱입니다.",
+      "status": "published",
+      "tagline": "예습곡부터 공연 시간표까지",
+      "summary": "가고 싶은 페스티벌을 저장하고, 아티스트별 예습곡과 무대별 시간표를 확인하세요. 좋아하는 아티스트의 공연이 시작되기 전에 알림을 받을 수 있어요.",
       "icon": "/assets/apps/frep/icon.png",
       "screenshots": [
         {
           "src": "/assets/apps/frep/screenshot_1.png",
-          "alt": "Frep에 저장한 페스티벌 목록과 새 페스티벌 추가 화면",
-          "width": 1284,
-          "height": 2778
+          "alt": "Frep의 페스티벌 목록과 아티스트별 예습곡"
+        },
+        {
+          "src": "/assets/apps/frep/screenshot_2.png",
+          "alt": "행사 정보와 라인업을 살펴보고 내 페스티벌에 추가하는 화면"
+        },
+        {
+          "src": "/assets/apps/frep/screenshot_3.png",
+          "alt": "My에 저장한 페스티벌 카드"
+        },
+        {
+          "src": "/assets/apps/frep/screenshot_4.png",
+          "alt": "라인업에서 좋아하는 아티스트를 하트로 표시하는 화면"
+        },
+        {
+          "src": "/assets/apps/frep/screenshot_5.png",
+          "alt": "날짜와 무대별로 공연 시간을 보여주는 타임테이블"
+        },
+        {
+          "src": "/assets/apps/frep/screenshot_6.png",
+          "alt": "아티스트별 예습곡을 듣고 Apple Music으로 내보내는 화면"
         }
       ],
-      "appStoreUrl": "",
+      "appStoreUrl": "https://apps.apple.com/kr/app/frep/id6791351095",
       "googlePlayUrl": "",
       "supportUrl": "/apps/frep/support",
       "privacyUrl": "/apps/frep/privacy"

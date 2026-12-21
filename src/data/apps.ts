@@ -64,7 +64,7 @@ export const englishApps = apps.map((app): AppInfo => {
   return {
     ...app,
     name, tagline, summary,
-    appStoreUrl: app.appStoreUrl.replace('/kr/app/', '/app/'),
+    appStoreUrl: app.slug === 'frep' ? app.appStoreUrl : app.appStoreUrl.replace('/kr/app/', '/app/'),
     supportUrl: '/en' + app.supportUrl,
     privacyUrl: '/en' + app.privacyUrl,
     termsUrl: app.termsUrl && '/en' + app.termsUrl,

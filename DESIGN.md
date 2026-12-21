@@ -25,11 +25,11 @@
 
 | 앱 | 표지 출처 |
 | --- | --- |
-| seureuk | [Unsplash](https://images.unsplash.com/photo-1518837695005-2083093ee35b) |
-| picmory | [Unsplash](https://images.unsplash.com/photo-1500051638674-ff996a0ec29e) |
+| seureuk | [스륵 1.0.1](https://apps.apple.com/kr/app/id6835862875)의 한국어·영어 스토어 화면을 언어별로 배치 |
+| picmory | [Picmory 1.1.1](https://apps.apple.com/kr/app/id6476240673)의 앨범, 사진, 영상과 QR 스캔 화면 |
 | not-todo | 1.1.0 정원 일러스트 `midnight.webp` |
 | walk-bingo | 1.1.0 산책 배경 `day.webp` |
 | voltipop | 게임 배경 `ArenaWide.png` |
-| frep | [Unsplash](https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3) |
+| frep | [Frep 1.0.6](https://apps.apple.com/kr/app/frep/id6791351095)의 공식 스토어 제작용 페스티벌 목록, 플레이리스트와 시간표 캡처 |
 
 2026-12-21에 한국 App Store의 [Not Todo 1.1.0](https://apps.apple.com/kr/app/id6769456683), [산책빙고 1.1.0](https://apps.apple.com/kr/app/id6774197634), [볼티팝 1.0](https://apps.apple.com/kr/app/id6848911944) 아이콘과 스크린샷을 확인했다. 볼티팝과 스륵의 영문 갤러리는 미국 App Store의 영어 이미지를 사용한다.
