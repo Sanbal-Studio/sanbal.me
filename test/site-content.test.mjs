@@ -21,6 +21,21 @@ describe('sanbal.me site content contract', () => {
     assert.deepEqual(slugs, ['frep', 'not-todo', 'picmory', 'seureuk', 'voltipop', 'walk-bingo']);
   });
 
+  it('includes the individual artwork layers used on both home pages', () => {
+    for (const [slug, names] of Object.entries({
+      seureuk: [1, 3, 5].flatMap(n => [`screenshot_${n}-660`, `screenshot_${n}-en-660`]),
+      picmory: [3, 4, 5, 6].map(n => `screenshot_${n}-660`),
+      frep: ['catalog', 'timetable', 'playlist'],
+      'walk-bingo': ['walker'],
+      voltipop: ['emblem', 'orange', 'melon'],
+    })) {
+      for (const name of names) {
+        const path = `public/assets/apps/${slug}/${name}.webp`;
+        assert.ok(exists(path), path);
+      }
+    }
+  });
+
   it('provides studio contact links for the home and contact pages', () => {
     const content = loadContent();
 

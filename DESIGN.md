@@ -21,21 +21,21 @@
 
 ## 스크롤
 
-- 소개 문구가 위로 이동하면서 세로선은 원 쪽으로 줄어든다. 앱 카드는 화면에 진입할 때 살짝 올라오고, 표지는 카드 안에서 스크롤보다 천천히 움직인다.
+- 소개 문구가 위로 이동하면서 세로선은 원 쪽으로 줄어든다. 앱 카드는 화면에 진입할 때 살짝 올라온다. 각 카드의 `--card` 타임라인에서 배경은 천천히, 전경은 빠르게 지나간다. 제목과 링크에는 이 시차를 적용하지 않는다.
 - 가로 갤러리의 가장자리에 일부만 보이는 화면은 작고 흐리게 표시한다. 본문은 움직이지 않고 상단의 가는 선으로 페이지 진행률을 표시한다.
 - CSS 스크롤 타임라인을 지원하지 않는 환경이나 동작 줄이기 설정에서는 스크롤 효과 없이 모든 내용을 표시한다. 스크롤 속도와 방향은 브라우저에 맡긴다.
 
 ## 앱 표지
 
-`public/assets/apps/<slug>/cover.webp`는 장식용 배경이다. 앱 이름과 설명은 HTML로 제공하고, 아이콘과 제품 화면은 각 앱의 실제 자산을 사용한다.
+`src/components/CardArtwork.astro`에서 장식용 레이어를 조합한다. `--travel`은 카드 높이를 기준으로 중앙 위치에서 양 끝까지 움직이는 거리다. 양수는 배경, 음수는 전경에 사용한다. 스토어 이미지 순서를 바꾸면 스륵과 Picmory의 화면 번호와 잘리는 영역도 확인한다.
 
 | 앱 | 표지 출처 |
 | --- | --- |
 | seureuk | [스륵 1.0.1](https://apps.apple.com/kr/app/id6835862875)의 한국어·영어 스토어 화면을 언어별로 배치 |
 | picmory | [Picmory 1.1.1](https://apps.apple.com/kr/app/id6476240673)의 앨범, 사진, 영상과 QR 스캔 화면 |
-| not-todo | 1.1.0 정원 일러스트 `midnight.webp` |
-| walk-bingo | 1.1.0 산책 배경 `day.webp` |
-| voltipop | 게임 배경 `ArenaWide.png` |
+| not-todo | 1.1.0 `midnight.webp`의 밤하늘과 정원을 마스크로 분리하고 반딧불을 앞에 배치 |
+| walk-bingo | 1.1.0 산책 배경 `day.webp`와 캐릭터 `walker.webp` |
+| voltipop | 경기장 `ArenaWide.png`와 엠블럼, 오렌지, 멜론 |
 | frep | [Frep 1.0.6](https://apps.apple.com/kr/app/frep/id6791351095)의 공식 스토어 제작용 페스티벌 목록, 플레이리스트와 시간표 캡처 |
 
 2026-12-21에 한국 App Store의 [Not Todo 1.1.0](https://apps.apple.com/kr/app/id6769456683), [산책빙고 1.1.0](https://apps.apple.com/kr/app/id6774197634), [볼티팝 1.0](https://apps.apple.com/kr/app/id6848911944) 아이콘과 스크린샷을 확인했다. 볼티팝과 스륵의 영문 갤러리는 미국 App Store의 영어 이미지를 사용한다.

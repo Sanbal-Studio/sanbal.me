@@ -1,0 +1,162 @@
+---
+import type { AppInfo } from '../data/apps';
+
+interface Props {
+  app: AppInfo;
+  loading: 'eager' | 'lazy';
+}
+
+const { app, loading } = Astro.props;
+const asset = (name: string) => `/assets/apps/${app.slug}/${name}.webp`;
+const shot = (n: number) => app.screenshots[n - 1].src.replace('.png', '-660.webp');
+const phones = app.slug === 'seureuk' ? [3, 5, 1].map(shot)
+  : app.slug === 'picmory' ? [5, 4, 6, 3].map(shot)
+  : app.slug === 'frep' ? ['playlist', 'timetable', 'catalog'].map(asset)
+  : null;
+---
+
+<div class:list={['art', app.slug]} aria-hidden="true">
+  {phones ? (
+    <div class="phones">
+      {phones.map(src => <div class="phone layer"><img {src} alt="" {loading} /></div>)}
+    </div>
+  ) : app.slug === 'not-todo' ? (
+    <>
+      <img class="sky layer" src={asset('cover')} alt="" {loading} />
+      <img class="garden layer" src={asset('cover')} alt="" {loading} />
+      <div class="fireflies layer"></div>
+    </>
+  ) : (
+    <>
+      <img class="backdrop layer" src={asset('cover')} alt="" {loading} />
+      {app.slug === 'walk-bingo' && <img class="walker layer" src={asset('walker')} alt="" {loading} />}
+      {app.slug === 'voltipop' && <>
+        <img class="melon layer" src={asset('melon')} alt="" {loading} />
+        <img class="emblem layer" src={asset('emblem')} alt="" {loading} />
+        <img class="orange layer" src={asset('orange')} alt="" {loading} />
+      </>}
+    </>
+  )}
+</div>
+
+<style>
+  .art {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    container-type: size;
+    overflow: clip;
+    pointer-events: none;
+  }
+  .layer { position: absolute; --travel: 9cqh; }
+  img { display: block; width: 100%; }
+
+  .phones {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    width: max(100cqw, 120cqh);
+    aspect-ratio: 1.3;
+  }
+  .phone { overflow: hidden; }
+  .phone:first-child { --travel: 13cqh; }
+  .phone:nth-child(2) { --travel: 6cqh; }
+  .phone:nth-child(n+3) { --travel: -11cqh; }
+
+  .seureuk {
+    background: radial-gradient(ellipse at 25% 7%, #ff9981, transparent 62%), linear-gradient(134deg, #ed544d, #e23d54 61%, #7f112f);
+  }
+  .seureuk .phones { transform: rotate(-14deg) translate(4%, -3%); }
+  .seureuk .phone {
+    width: 35%;
+    aspect-ratio: 256/538;
+    border-radius: 17% / 8.1%;
+    background: black;
+    box-shadow: 0 .35cqw .35cqw #33040870, 1.6cqw 2.4cqw 3.3cqw #4a00159c, 0 0 0 1px #333;
+  }
+  .seureuk .phone img { width: 130.76%; transform: translate(-11.76%, -19.68%); }
+  .seureuk .phone:nth-child(1) { left: -10%; top: -31%; }
+  .seureuk .phone:nth-child(2) { left: 68%; top: -27%; }
+  .seureuk .phone:nth-child(3) { left: 29%; top: -1%; }
+
+  .picmory {
+    background: radial-gradient(ellipse at 88% 22%, #9eb6ff, transparent 60%), linear-gradient(118deg, #4d50ff, #7364f5 54%, #3427af);
+  }
+  .picmory .phones { width: max(100cqw, 68cqh); aspect-ratio: 500/690; rotate: 12deg; }
+  .picmory .phone {
+    width: 52%;
+    aspect-ratio: 270/476;
+    border-radius: 15% / 8.5%;
+    background: white;
+    box-shadow: 0 0 0 .6cqw #fbfaf9, 0 0 0 .82cqw #bebcb9, 0 .4cqw 0 .85cqw #a1a3c1, 0 4cqw 7cqw #2314889c;
+  }
+  .picmory .phone img { width: 124.6%; transform: translate(-9.85%, -33.96%); }
+  .picmory .phone:nth-child(1) { left: -31%; top: 18%; }
+  .picmory .phone:nth-child(2) { left: 79%; top: 27%; }
+  .picmory .phone:nth-child(3) { left: 24%; top: 13%; }
+  .picmory .phone:nth-child(4) { left: 24%; top: 83%; }
+
+  .frep {
+    background: radial-gradient(ellipse at 52% 0, #fff2b9, transparent 69%), linear-gradient(125deg, #ff9a44, #ffc51d 62%, #ff871b);
+  }
+  .frep .phone {
+    width: 30%;
+    top: 24%;
+    border-radius: 16% / 7.4%;
+    box-shadow: 0 0 0 .45cqw #101116, 0 0 0 .6cqw #96948e, 0 .2cqw 0 .79cqw #141414, -1cqw 1.2cqw 1.5cqw #40170062, -3cqw 4cqw 4cqw #9f3e0d60;
+  }
+  .frep .phone:nth-child(1) { left: 2%; rotate: -12deg; }
+  .frep .phone:nth-child(2) { left: 68%; rotate: 12deg; }
+  .frep .phone:nth-child(3) { width: 36%; left: 32%; top: 10%; }
+
+  .not-todo { background: #0a1547; }
+  .sky {
+    width: min(100cqw, 85cqh);
+    right: 0;
+    top: 2%;
+    mask-image: linear-gradient(black 19%, transparent 21%);
+    --travel: 4cqh;
+  }
+  .garden {
+    width: max(100cqw, 100cqh);
+    bottom: -5%;
+    left: 50%;
+    transform: translateX(-50%);
+    mask-image: linear-gradient(transparent 19%, black 21%);
+    --travel: -4.5cqh;
+  }
+  .fireflies {
+    inset: 0;
+    --travel: -18cqh;
+    background:
+      radial-gradient(circle at 12% 47%, #fff9b6 2px, #ffd55980 4px, transparent 12px),
+      radial-gradient(circle at 26% 71%, #fff9b6 3px, #ffd55988 5px, transparent 16px),
+      radial-gradient(circle at 85% 34%, #fff9b6 3px, #ffd55970 6px, transparent 17px),
+      radial-gradient(circle at 90% 68%, #fff9b6 2px, #ffd55980 4px, transparent 12px);
+  }
+
+  .backdrop { top: -10%; height: 120%; object-fit: cover; }
+  .walk-bingo .backdrop { object-position: 50% 60%; }
+  .walker, .emblem { left: 50%; transform: translate(-50%, -50%); --travel: -10cqh; }
+  .walker { width: min(52cqw, 46cqh); top: 45%; }
+  .emblem { width: min(52cqw, 48cqh); top: 40%; }
+  .melon { width: 22%; top: 12%; right: 4%; rotate: 18deg; --travel: 3cqh; }
+  .orange { width: 25%; top: 40%; left: 1%; rotate: -20deg; --travel: -17cqh; }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .art { transition: transform .7s ease; }
+    :global(article:is(:hover, :focus-within)) .art { transform: scale(1.045); }
+    @supports (animation-timeline: view()) and (animation-range: entry 0% entry 50%) {
+      .layer {
+        animation: parallax linear both;
+        animation-timeline: --card;
+        animation-range: cover 8% cover 92%;
+      }
+      @keyframes parallax {
+        from { translate: 0 calc(-1 * var(--travel)); }
+        to { translate: 0 var(--travel); }
+      }
+    }
+  }
+</style>

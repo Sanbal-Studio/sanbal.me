@@ -1,5 +1,6 @@
 ---
 import StoreLinks from './StoreLinks.astro';
+import CardArtwork from './CardArtwork.astro';
 import ResponsiveImage from './ResponsiveImage.astro';
 import { locale, type AppInfo } from '../data/apps';
 
@@ -11,14 +12,12 @@ interface Props {
 const { en, base } = locale(Astro.url);
 const { app, index } = Astro.props;
 const screenCover = ['seureuk', 'picmory', 'frep'].includes(app.slug);
-const cover = en && app.slug === 'seureuk' ? 'cover-en' : 'cover';
 ---
 
 <article data-app={app.slug} class:list={{ screens: screenCover }}>
   <a class="cover" href={`${base}/apps/${app.slug}/`} aria-label={app.name + (en ? ' details' : ' 상세 페이지 보기')}>
-    <img class="photo" src={`/assets/apps/${app.slug}/${cover}.webp`} alt="" loading={index < 2 ? 'eager' : 'lazy'} />
+    <CardArtwork app={app} loading={index < 2 ? 'eager' : 'lazy'} />
     <span class="number" aria-hidden="true">N° — {String(index + 1).padStart(2, '0')}</span>
-    {!screenCover && <ResponsiveImage class="icon" src={app.icon} alt="" width="1024" height="1024" widths={[192, 384]} sizes="96px" />}
     <div class="caption">
       <h3>
         {screenCover && <ResponsiveImage class="inline-icon" src={app.icon} alt="" width="1024" height="1024" widths={[192, 384]} sizes="34px" />}
@@ -55,7 +54,7 @@ const cover = en && app.slug === 'seureuk' ? 'cover-en' : 'cover';
     article:last-child:nth-child(odd) { grid-column: 1 / -1; }
   }
 
-  .cover::after, .photo, .cover::before {
+  .cover::after, .cover::before {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -63,40 +62,26 @@ const cover = en && app.slug === 'seureuk' ? 'cover-en' : 'cover';
   }
 
   .cover::after { content: ""; }
-  .photo { z-index: -2; object-fit: cover; transition: transform .7s ease; }
   .cover::before {
     content: '';
     z-index: -1;
-    background: linear-gradient(160deg, #0009, transparent 36%), linear-gradient(transparent 32%, #000d);
+    background: linear-gradient(160deg, #0009, transparent 36%), linear-gradient(to top, #000e, #0009 120px, transparent 56%);
   }
 
   .number { position: absolute; left: var(--inset); top: var(--inset); font-weight: 500; }
   small { font-size: 14px; font-weight: 450; margin-left: 14px; }
-  .cover :global(.icon) {
-    position: absolute;
-    top: 43%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: clamp(64px, 7vw, 96px);
-    border-radius: 23%;
-    overflow: hidden;
-    box-shadow: 0 6px 24px #0002;
-  }
 
   .screens .cover::before {
     background:
       radial-gradient(ellipse 200px 130px at 24px 20px, #000c, transparent),
-      linear-gradient(to top, #000e, #000a 125px, transparent 225px);
+      linear-gradient(to top, #000e, #000b var(--shade, 125px), transparent 235px);
     backdrop-filter: blur(4px);
     mask-image:
       radial-gradient(ellipse 170px 100px at 24px 20px, black 20%, transparent),
-      linear-gradient(to top, black 105px, transparent 215px);
+      linear-gradient(to top, black var(--shade, 125px), transparent 225px);
   }
   .screens h3 { display: flex; align-items: center; gap: 10px; }
   .screens :global(.inline-icon) { width: 34px; border-radius: 23%; overflow: hidden; }
-  [data-app="not-todo"] .cover :global(.icon) { display: none; }
-  [data-app="walk-bingo"] .cover :global(.icon) { top: 33%; }
-  [data-app="voltipop"] .cover :global(.icon) { top: 38%; }
   .caption { transform: translateY(36px); transition: transform .3s; }
   h3 { font-size: clamp(23px, 2.1vw, 32px); font-weight: 600; }
   p { margin-top: 4px; font-size: 15px; }
@@ -128,18 +113,13 @@ const cover = en && app.slug === 'seureuk' ? 'cover-en' : 'cover';
   .links :global(.button)::after { display: none; }
   .cover:focus-visible { outline: none; }
   .cover:focus-visible::after { outline: 2px solid white; outline-offset: -5px; }
-  article:is(:hover, :focus-within) .photo { transform: scale(1.045); }
   article:is(:hover, :focus-within) .links { opacity: 1; pointer-events: auto; }
   article:is(:hover, :focus-within) .caption { transform: translateY(0); }
 
   @media (hover: none), (max-width: 900px) {
+    .screens { --shade: 155px; }
     .caption { transform: translateY(0); }
     .links { opacity: 1; pointer-events: auto; }
-    .cover :global(.icon) { top: 35%; }
-  }
-
-  @media (max-width: 370px) {
-    .cover :global(.icon) { top: 30%; }
   }
 
   @media (max-width: 700px) {
@@ -160,16 +140,6 @@ const cover = en && app.slug === 'seureuk' ? 'cover-en' : 'cover';
       article:focus-within { animation: none; }
       @keyframes lift {
         from { opacity: .25; translate: 0 36px; scale: .97; }
-      }
-
-      .photo {
-        scale: 1.08;
-        animation: drift linear both;
-        animation-timeline: --card;
-      }
-      @keyframes drift {
-        from { translate: 0 -3.75%; }
-        to { translate: 0 3.75%; }
       }
     }
   }
