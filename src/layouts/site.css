@@ -224,3 +224,18 @@ main > .section:first-child { padding-top: clamp(36px, 6vw, 96px); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+
+html[lang="en"] body { word-break: normal; }
+.language { border: 1px solid var(--rule); font-size: 14px; }
+@media (max-width: 900px) {
+  .toolbar nav { gap: 4px; }
+  .toolbar nav a { padding-inline: 10px; }
+}
+@media (max-width: 420px) {
+  .toolbar nav { font-size: 14px; gap: 2px; }
+  .toolbar nav a { padding-inline: 6px; }
+  .toolbar .language { font-size: 13px; }
+}
+@media (max-width: 350px) {
+  .toolbar nav a { padding-inline: 4px; }
+}

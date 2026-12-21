@@ -1,11 +1,12 @@
 ---
-import type { AppInfo } from '../data/apps';
+import { locale, type AppInfo } from '../data/apps';
 import ResponsiveImage from './ResponsiveImage.astro';
 
 interface Props {
   app: AppInfo;
 }
 
+const { en } = locale(Astro.url);
 const { app } = Astro.props;
 const headingId = `${app.slug}-screenshots-title`;
 ---
@@ -15,25 +16,26 @@ const headingId = `${app.slug}-screenshots-title`;
     <section class="screenshot-section" aria-labelledby={headingId}>
       <div class="section-heading">
         <p class="eyebrow" lang="en">Preview</p>
-        <h2 id={headingId}>{app.name} 화면</h2>
+        <h2 id={headingId}>{app.name + (en ? ' screenshots' : ' 화면')}</h2>
       </div>
       <div
         class="screenshot-grid"
         role="region"
-        aria-label={`${app.name} 앱 화면 목록`}
+        aria-labelledby={headingId}
         tabindex="0"
       >
         {app.screenshots.map((screenshot) => (
           <figure>
             <ResponsiveImage
               src={screenshot.src}
-              alt={screenshot.alt}
+              alt={en ? '' : screenshot.alt}
               width={screenshot.width ?? 1320}
               height={screenshot.height ?? 2868}
               widths={[660, 990]}
               sizes="(max-width: 460px) 80vw, 330px"
               loading="lazy"
             />
+            {en && <figcaption>{screenshot.alt}</figcaption>}
           </figure>
         ))}
       </div>
@@ -54,5 +56,6 @@ const headingId = `${app.slug}-screenshots-title`;
     padding-bottom: 20px;
   }
   figure { scroll-snap-align: center; }
+  figcaption { margin-top: 12px; color: var(--muted); font-size: 15px; }
   figure :global(img) { border-radius: 12px; }
 </style>

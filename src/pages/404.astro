@@ -4,11 +4,16 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 
 <SiteLayout title="페이지를 찾을 수 없습니다" description="sanbal.me 홈이나 앱 목록에서 원하는 페이지를 찾아보세요.">
   <section class="intro wrap">
-    <h1><strong>404</strong><br />페이지를 찾을 수 없어요.</h1>
-    <a class="action" href="/"><span>홈으로 돌아가기</span></a>
-    <nav class="button-row" aria-label="오류 페이지 바로가기">
-      <a class="button subtle" href="/#apps">앱 둘러보기</a>
-      <a class="button subtle" href="/contact/">문의하기</a>
+    <h1><strong>404</strong><br /><span lang="ko">페이지를 찾을 수 없어요.</span><span lang="en">Page not found.</span></h1>
+    <a class="action" href="/"><span lang="ko">홈으로 돌아가기</span><span lang="en">Go home</span></a>
+    <nav class="button-row">
+      <a class="button subtle" href="/#apps"><span lang="ko">앱 둘러보기</span><span lang="en">Explore apps</span></a>
+      <a class="button subtle" href="/contact/"><span lang="ko">문의하기</span><span lang="en">Contact</span></a>
     </nav>
   </section>
 </SiteLayout>
+
+<style>
+  :global(html[lang="ko"]) span[lang="en"],
+  :global(html[lang="en"]) span[lang="ko"] { display: none; }
+</style>

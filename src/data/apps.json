@@ -2,11 +2,12 @@
   "studio": {
     "name": "sanbal.me",
     "tagline": "일상의 작은 순간들을 위한 앱을 만듭니다.",
-    "description": "스륵, Picmory, Not Todo, 산책빙고와 Frep을 소개합니다. 앱 화면과 다운로드 링크, 사용 방법과 문의처를 확인하세요.",
-    "email": "sanbal-studio@ksanbal.trade",
+    "description": "스륵, Picmory, Not Todo, 산책빙고, 볼티팝과 Frep을 소개합니다. 앱 화면과 다운로드 링크, 사용 방법과 문의처를 확인하세요.",
+    "email": "contact@sanbal.me",
     "links": {
-      "threads": "https://www.threads.com/@k_sanbal?igshid=NTc4MTIwNjQ2YQ==",
-      "x": "https://x.com/k_sanbal?s=21"
+      "threads": "https://www.threads.com/@sanbal.me",
+      "instagram": "https://www.instagram.com/sanbal.me",
+      "x": "https://x.com/dev_ksanbal"
     }
   },
   "apps": [
@@ -27,7 +28,6 @@
       ],
       "appStoreUrl": "https://apps.apple.com/kr/app/id6835862875",
       "googlePlayUrl": "",
-      "supportEmail": "dev.ksanbal@gmail.com",
       "supportUrl": "/apps/seureuk/support",
       "privacyUrl": "/apps/seureuk/privacy"
     },
@@ -66,7 +66,6 @@
       ],
       "appStoreUrl": "https://apps.apple.com/kr/app/picmory/id6476240673",
       "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.sanbalstudio.picmory",
-      "supportEmail": "picmory.contact@gmail.com",
       "supportUrl": "/apps/picmory/support",
       "privacyUrl": "/apps/picmory/privacy",
       "termsUrl": "/apps/picmory/terms"
@@ -75,25 +74,33 @@
       "slug": "not-todo",
       "name": "Not Todo",
       "status": "published",
-      "tagline": "하지 않기로 한 일을 지켜요",
-      "summary": "오늘은 더 해내지 않아도 괜찮아요. 하지 않기로 한 일을 지키는 것만으로도 하루는 조금 달라질 수 있어요.",
+      "tagline": "매일 체크하지 않아도 자라는 습관 정원",
+      "summary": "줄이고 싶은 습관을 정하고 예외가 있던 날만 표시하세요. 최근 7일은 작은 정원에서, 지난 365일은 달력에서 돌아볼 수 있어요.",
       "icon": "/assets/apps/not-todo/icon.png",
       "screenshots": [
         {
           "src": "/assets/apps/not-todo/screenshot_1.png",
-          "alt": "하지 않을 일을 추가하는 Not Todo 소개 화면"
+          "alt": "오늘의 약속과 최근 7일의 정원"
         },
         {
           "src": "/assets/apps/not-todo/screenshot_2.png",
-          "alt": "요일별 Not Todo 실천 기록을 보여주는 홈 화면"
+          "alt": "예외가 있는 날만 표시하는 방법"
         },
         {
           "src": "/assets/apps/not-todo/screenshot_3.png",
-          "alt": "Not Todo 항목 추가 화면"
+          "alt": "추천 예시로 새 약속 만들기"
         },
         {
           "src": "/assets/apps/not-todo/screenshot_4.png",
-          "alt": "Not Todo 기록 화면"
+          "alt": "지난 365일을 보여주는 월별 달력"
+        },
+        {
+          "src": "/assets/apps/not-todo/screenshot_5.png",
+          "alt": "날짜별 약속과 예외 수정"
+        },
+        {
+          "src": "/assets/apps/not-todo/screenshot_6.png",
+          "alt": "반복할 요일과 약속 편집"
         }
       ],
       "appStoreUrl": "https://apps.apple.com/app/id6769456683",
@@ -105,33 +112,85 @@
       "slug": "walk-bingo",
       "name": "산책빙고",
       "status": "published",
-      "tagline": "산책 중 만난 장면으로 채우는 빙고",
-      "summary": "사진 인증을 부담스럽게 만들지 않고, 산책에서 발견한 순간을 25칸 빙고와 공유 카드로 남기는 앱입니다.",
+      "tagline": "늘 걷던 동네가 빙고판이 돼요",
+      "summary": "산책길에서 마주친 풍경을 찍어 25칸을 채워 보세요. 100가지 풍경을 발견 도감에 모으고, 산책 도장 8개를 하나씩 받을 수 있어요.",
       "icon": "/assets/apps/walk-bingo/icon.png",
       "screenshots": [
         {
-          "src": "/assets/apps/walk-bingo/board-preview.svg",
-          "alt": "산책빙고 보드 화면 예시",
-          "width": 900,
-          "height": 1600
+          "src": "/assets/apps/walk-bingo/screenshot_1.png",
+          "alt": "오늘의 산책 시작 화면"
         },
         {
-          "src": "/assets/apps/walk-bingo/share-preview.svg",
-          "alt": "산책빙고 공유 카드 예시",
-          "width": 900,
-          "height": 1600
+          "src": "/assets/apps/walk-bingo/screenshot_2.png",
+          "alt": "가로로 다섯 칸을 채운 빙고판"
         },
         {
-          "src": "/assets/apps/walk-bingo/camera-illustration.png",
-          "alt": "산책빙고 카메라 일러스트",
-          "width": 1024,
-          "height": 1024
+          "src": "/assets/apps/walk-bingo/screenshot_3.png",
+          "alt": "격자와 줌 기능이 있는 카메라"
+        },
+        {
+          "src": "/assets/apps/walk-bingo/screenshot_4.png",
+          "alt": "빈칸을 길게 눌러 보는 힌트"
+        },
+        {
+          "src": "/assets/apps/walk-bingo/screenshot_5.png",
+          "alt": "사진으로 채운 산책 엽서"
+        },
+        {
+          "src": "/assets/apps/walk-bingo/screenshot_6.png",
+          "alt": "100가지 동네 풍경을 모으는 발견 도감"
+        },
+        {
+          "src": "/assets/apps/walk-bingo/screenshot_7.png",
+          "alt": "여덟 가지 산책 도장"
+        },
+        {
+          "src": "/assets/apps/walk-bingo/screenshot_8.png",
+          "alt": "날짜별 산책 기록"
         }
       ],
       "appStoreUrl": "https://apps.apple.com/kr/app/산책빙고/id6774197634",
       "googlePlayUrl": "",
       "supportUrl": "/apps/walk-bingo/support",
       "privacyUrl": "/apps/walk-bingo/privacy"
+    },
+    {
+      "slug": "voltipop",
+      "name": "볼티팝",
+      "status": "published",
+      "tagline": "상자를 돌려 숨은 짝을 찾는 3D 수박게임",
+      "summary": "같은 단계의 공을 만나게 해 더 큰 공을 만드세요. 상자를 돌려 빈틈을 찾고 한 번의 낙하로 연쇄 합체에 도전해 보세요.",
+      "icon": "/assets/apps/voltipop/icon.png",
+      "screenshots": [
+        {
+          "src": "/assets/apps/voltipop/screenshot_1.png",
+          "alt": "볼티팝 시작 화면"
+        },
+        {
+          "src": "/assets/apps/voltipop/screenshot_2.png",
+          "alt": "같은 과일을 합치는 일반판"
+        },
+        {
+          "src": "/assets/apps/voltipop/screenshot_3.png",
+          "alt": "동물 테마를 위에서 내려다본 모습"
+        },
+        {
+          "src": "/assets/apps/voltipop/screenshot_4.png",
+          "alt": "상자를 돌려 보는 행성 테마"
+        },
+        {
+          "src": "/assets/apps/voltipop/screenshot_5.png",
+          "alt": "보석 테마와 네 가지 테마 선택"
+        },
+        {
+          "src": "/assets/apps/voltipop/screenshot_6.png",
+          "alt": "10단계 수박 완성"
+        }
+      ],
+      "appStoreUrl": "https://apps.apple.com/kr/app/id6848911944",
+      "googlePlayUrl": "",
+      "supportUrl": "/apps/voltipop/support",
+      "privacyUrl": "/apps/voltipop/privacy"
     },
     {
       "slug": "frep",
@@ -150,7 +209,7 @@
       ],
       "appStoreUrl": "",
       "googlePlayUrl": "",
-      "supportUrl": "https://devksanbal.notion.site/3981406092e9805b84a6e68df8a05cb5?pvs=105",
+      "supportUrl": "/apps/frep/support",
       "privacyUrl": "/apps/frep/privacy"
     }
   ]

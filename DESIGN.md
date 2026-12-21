@@ -23,10 +23,13 @@
 
 `public/assets/apps/<slug>/cover.webp`는 장식용 배경이다. 앱 이름과 설명은 HTML로 제공하고, 아이콘과 제품 화면은 각 앱의 실제 자산을 사용한다.
 
-| 앱 | 사진 출처 |
+| 앱 | 표지 출처 |
 | --- | --- |
 | seureuk | [Unsplash](https://images.unsplash.com/photo-1518837695005-2083093ee35b) |
 | picmory | [Unsplash](https://images.unsplash.com/photo-1500051638674-ff996a0ec29e) |
-| not-todo | [Unsplash](https://images.unsplash.com/photo-1500534314209-a25ddb2bd429) |
-| walk-bingo | [Unsplash](https://images.unsplash.com/photo-1441974231531-c6227db76b6e) |
+| not-todo | 1.1.0 정원 일러스트 `midnight.webp` |
+| walk-bingo | 1.1.0 산책 배경 `day.webp` |
+| voltipop | 게임 배경 `ArenaWide.png` |
 | frep | [Unsplash](https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3) |
+
+2026-12-21에 한국 App Store의 [Not Todo 1.1.0](https://apps.apple.com/kr/app/id6769456683), [산책빙고 1.1.0](https://apps.apple.com/kr/app/id6774197634), [볼티팝 1.0](https://apps.apple.com/kr/app/id6848911944) 아이콘과 스크린샷을 확인했다. 볼티팝과 스륵의 영문 갤러리는 미국 App Store의 영어 이미지를 사용한다.

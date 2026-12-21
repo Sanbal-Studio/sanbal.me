@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { runInNewContext } from 'node:vm';
 import { describe, it } from 'node:test';
 
 const root = new URL('..', import.meta.url);
@@ -17,16 +18,85 @@ describe('sanbal.me site content contract', () => {
     const content = loadContent();
     const slugs = content.apps.map((app) => app.slug).sort();
 
-    assert.deepEqual(slugs, ['frep', 'not-todo', 'picmory', 'seureuk', 'walk-bingo']);
+    assert.deepEqual(slugs, ['frep', 'not-todo', 'picmory', 'seureuk', 'voltipop', 'walk-bingo']);
   });
 
   it('provides studio contact links for the home and contact pages', () => {
     const content = loadContent();
 
     assert.equal(content.studio.name, 'sanbal.me');
-    assert.equal(content.studio.email, 'sanbal-studio@ksanbal.trade');
-    assert.match(content.studio.links.threads, /^https:\/\/www\.threads\.com\//);
-    assert.match(content.studio.links.x, /^https:\/\/x\.com\//);
+    assert.equal(content.studio.email, 'contact@sanbal.me');
+    assert.deepEqual(content.studio.links, {
+      threads: 'https://www.threads.com/@sanbal.me',
+      instagram: 'https://www.instagram.com/sanbal.me',
+      x: 'https://x.com/dev_ksanbal',
+    });
+  });
+
+  it('ships matching English content and current store galleries', () => {
+    const copy = readJson('src/data/en.json');
+    const { apps } = loadContent();
+    for (const app of apps) {
+      const en = copy[app.slug];
+      assert.ok(en.name && en.tagline && en.summary);
+      if (en.localizedScreenshots) {
+        assert.ok(en.alts.length > 0);
+        en.alts.forEach((alt, i) => {
+          assert.ok(alt);
+          assert.ok(exists(`public/assets/apps/${app.slug}/screenshot_${i + 1}-en.png`));
+        });
+      } else {
+        assert.equal(en.alts.length, app.screenshots.length);
+      }
+      const kinds = ['detail', 'support', 'privacy'];
+      if (app.termsUrl) kinds.push('terms');
+      for (const kind of kinds) {
+        for (const suffix of ['', '.en']) {
+          const file = `src/content/apps/${app.slug}/${kind}${suffix}.mdx`;
+          const text = readFileSync(new URL(file, root), 'utf8');
+          assert.doesNotMatch(text, /@(gmail\.com|ksanbal\.trade)/, file);
+        }
+      }
+    }
+    for (const [slug, count] of Object.entries({ 'not-todo': 6, 'walk-bingo': 8, voltipop: 6 })) {
+      const app = apps.find(item => item.slug === slug);
+      assert.equal(app.status, 'published');
+      assert.equal(app.screenshots.length, count);
+      if (slug === 'voltipop') {
+        assert.equal(app.appStoreUrl, 'https://apps.apple.com/kr/app/id6848911944');
+        assert.equal(copy.voltipop.alts.length, count);
+      }
+    }
+  });
+
+  it('respects language order, explicit overrides, deep links and direct English URLs', () => {
+    const layout = readFileSync(new URL('src/layouts/SiteLayout.astro', root), 'utf8');
+    const script = layout.split('<script is:inline>')[1].split('</script>')[0];
+    const visit = (path, languages, saved) => {
+      const href = new URL(path, 'https://sanbal.me');
+      let destination;
+      runInNewContext(script, {
+        URL, navigator: { languages },
+        document: {
+          documentElement: { lang: path.startsWith('/en/') ? 'en' : 'ko' },
+          querySelector: () => ({ content: href.pathname }),
+        },
+        localStorage: {
+          getItem: key => key === 'language' && saved,
+          setItem: (_, value) => { saved = value; },
+        },
+        history: { replaceState() {} },
+        location: { href, replace: url => { destination = url.pathname + url.search + url.hash; } },
+      });
+      return { destination, saved };
+    };
+    assert.equal(visit('/', ['ko-KR', 'en-US']).destination, undefined);
+    assert.equal(visit('/contact/?source=web#support', ['en-GB', 'ko']).destination, '/en/contact/?source=web#support');
+    assert.equal(visit('/en/', ['ko']).destination, undefined);
+    assert.equal(visit('/', ['ko'], 'en').destination, '/en/');
+    assert.equal(visit('/', ['en'], 'ko').destination, undefined);
+    assert.deepEqual(visit('/?lang=ko', ['en'], 'en'), { destination: undefined, saved: 'ko' });
+    assert.equal(visit('/apps/voltipop/privacy/#english', ['ko']).destination, '/en/apps/voltipop/privacy/');
   });
 
   it('publishes Seureuk privacy controls without unresolved publication values', () => {
@@ -36,7 +106,7 @@ describe('sanbal.me site content contract', () => {
 
     assert.ok(seureuk);
     assert.equal(seureuk.status, 'published');
-    assert.equal(seureuk.supportEmail, 'dev.ksanbal@gmail.com');
+    assert.ok(privacy.includes(content.studio.email));
     assert.equal(seureuk.appStoreUrl, 'https://apps.apple.com/kr/app/id6835862875');
     assert.equal(seureuk.googlePlayUrl, '');
     assert.ok(privacy.includes('김현균'));
@@ -149,7 +219,7 @@ describe('sanbal.me site content contract', () => {
     assert.ok(!privacy.includes('[확인 필요]'));
     assert.ok(!/Singapore|싱가포르/.test(privacy));
     // 개인정보 보호책임자 연락처는 확정된 이메일만 공개합니다.
-    assert.ok(privacy.includes('성명: 김현균 / 이메일: dev.ksanbal@gmail.com'));
+    assert.ok(privacy.includes('성명: 김현균 / 이메일: contact@sanbal.me'));
     assert.ok(!privacy.includes('전화:'));
     assert.doesNotMatch(privacy, /0\d{1,2}-?\d{3,4}-?\d{4}/);
     // 사용자가 확정한 3년 보관 기간을 유지합니다. 법률 검토와 구현 검증은 별도입니다.
@@ -184,7 +254,7 @@ describe('sanbal.me site content contract', () => {
       "③ 국외 이전 거부 방법 및 불이익: 이용 분석과 맞춤형 광고는 앱 설정 또는 iOS '추적 허용' 해제로 거부할 수 있으며 서비스 이용에 불이익이 없습니다. 푸시 알림, 오류 분석, 사진 저장은 서비스 제공에 필요하여 거부하려면 회원 탈퇴가 필요합니다.",
       "앱은 Google AdMob을 통해 광고를 제공하며, 맞춤형 광고는 회원이 동의한 경우에만 제공합니다. iOS는 '추적 허용'을 선택한 경우, Android는 앱의 동의 화면에서 동의한 경우에만 광고 식별자와 앱 이용 기록이 맞춤형 광고에 사용됩니다. 동의하지 않아도 서비스는 똑같이 이용할 수 있으며 맞춤형이 아닌 광고가 표시됩니다. 동의는 앱 설정 또는 기기의 광고·추적 설정에서 언제든지 철회할 수 있습니다.",
       '14. 개인정보 보호책임자',
-      '## 제14조 (개인정보 보호책임자)\n\n성명: 김현균 / 이메일: dev.ksanbal@gmail.com\n\n이 개인정보 처리방침은 시행일로부터 적용됩니다.',
+      '## 제14조 (개인정보 보호책임자)\n\n성명: 김현균 / 이메일: contact@sanbal.me\n\n이 개인정보 처리방침은 시행일로부터 적용됩니다.',
     ]) {
       assert.ok(privacy.includes(clause), `privacy includes ${clause}`);
     }

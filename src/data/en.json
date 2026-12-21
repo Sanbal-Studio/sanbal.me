@@ -1,0 +1,78 @@
+{
+  "seureuk": {
+    "name": "Seureuk",
+    "tagline": "Track what you spend and earn",
+    "summary": "Record income and expenses on your iPhone, check your monthly budget and sync with iCloud if you choose. No account required.",
+    "alts": [
+      "Log the price of a coffee without entering a store name.",
+      "Set a monthly budget and see what is left.",
+      "Check daily spending on the calendar.",
+      "See your remaining budget on a Home Screen widget.",
+      "Record income from a secondhand sale."
+    ],
+    "localizedScreenshots": true
+  },
+  "picmory": {
+    "name": "Picmory",
+    "tagline": "A home for your photo booth strips",
+    "summary": "Keep photo booth strips, photos and videos together. Scan a QR code or pick photos from your library, then organize them into albums.",
+    "alts": [
+      "Photo booth memories in Picmory",
+      "Albums of photo strips",
+      "Scanning a QR code",
+      "Importing photos from an album",
+      "Automatic video upload",
+      "Favorite albums"
+    ]
+  },
+  "not-todo": {
+    "name": "Not Todo",
+    "tagline": "A habit garden that grows without daily check-ins",
+    "summary": "Choose a habit to cut back on and mark only the exceptions. See the past week in your garden and a full year on the calendar.",
+    "alts": [
+      "Today’s promises and the seven-day garden",
+      "Marking exceptions only",
+      "Creating a promise from a suggestion",
+      "A year of monthly calendars",
+      "Editing a past day",
+      "Choosing repeat days"
+    ]
+  },
+  "walk-bingo": {
+    "name": "Walk Bingo",
+    "tagline": "Turn your neighborhood into a bingo board",
+    "summary": "Fill a 25-square board with photos from your walk. Collect 100 neighborhood sights in your field guide and earn eight walking stamps.",
+    "alts": [
+      "Starting a walk",
+      "Five squares in a row",
+      "Camera grid and zoom",
+      "A hint for an empty square",
+      "A postcard of the walk",
+      "A field guide with 100 sights",
+      "Eight walking stamps",
+      "Past walks by date"
+    ]
+  },
+  "voltipop": {
+    "name": "VoltiPop",
+    "tagline": "Spin the box and find a match in 3D",
+    "summary": "Drop matching balls into a glass box to merge them. Rotate the box to spot a gap and set off a chain reaction with a single drop.",
+    "alts": [
+      "VoltiPop start screen",
+      "Merging fruit in Classic mode",
+      "Top view of the animal theme",
+      "Rotating the box in the planet theme",
+      "The gem theme and theme picker",
+      "A Stage 10 watermelon"
+    ],
+    "localizedScreenshots": true
+  },
+  "frep": {
+    "name": "Frep",
+    "tagline": "Get to know the lineup before the festival",
+    "summary": "Turn a festival poster or timetable into a schedule and a playlist to explore before the show.",
+    "alts": [
+      "Saved festivals and the new festival screen"
+    ]
+  }
+}

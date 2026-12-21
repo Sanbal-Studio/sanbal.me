@@ -11,7 +11,7 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<nav class="breadcrumbs" aria-label="현재 위치">
+<nav class="breadcrumbs" aria-label={Astro.url.pathname.startsWith('/en/') ? 'Breadcrumbs' : '현재 위치'}>
   <ol>
     {
       items.map((item, index) => {

@@ -1,31 +1,38 @@
 ---
 import AppCard from '../components/AppCard.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { apps, studio } from '../data/apps';
+import { apps, englishApps, locale, studio } from '../data/apps';
+const { en, base } = locale(Astro.url);
 ---
 
-<SiteLayout title={studio.name} description={studio.description} image="/assets/apps/seureuk/cover.webp">
+<SiteLayout title={studio.name} description={en ? 'Discover Seureuk, Picmory, Not Todo, Walk Bingo, VoltiPop and Frep. Find downloads, screenshots and support.' : studio.description} image="/assets/apps/seureuk/cover.webp">
   <section class="intro wrap">
     <h1>
-      지출을 기록하고 사진을 모으는 일부터<br />
-      산책길에 빙고 한 줄을 채우는 일까지.<br />
-      <strong>{studio.tagline}</strong>
+      {en ? <>
+        Track your spending, save a photo strip,<br />
+        or turn your daily walk into a game.<br />
+        <strong>We make apps for everyday moments.</strong>
+      </> : <>
+        지출을 기록하고 사진을 모으는 일부터<br />
+        산책길에 빙고 한 줄을 채우는 일까지.<br />
+        <strong>{studio.tagline}</strong>
+      </>}
     </h1>
-    <a class="action" href="#apps"><span>앱 둘러보기</span></a>
-    <a class="line" href="#apps" aria-label="앱 목록으로 이동"></a>
+    <a class="action" href="#apps"><span>{en ? 'Explore apps' : '앱 둘러보기'}</span></a>
+    <a class="line" href="#apps" aria-label={en ? 'Go to apps' : '앱 목록으로 이동'}></a>
   </section>
 
   <section id="apps" class="wrap" aria-labelledby="apps-title">
     <h2 id="apps-title" lang="en">Selected Apps</h2>
     <div class="collection">
-      {apps.map((app, index) => <AppCard app={app} index={index} />)}
+      {(en ? englishApps : apps).map((app, index) => <AppCard app={app} index={index} />)}
     </div>
   </section>
   <section class="wrap split">
     <h2 lang="en">Support</h2>
     <div>
-      <p>앱을 쓰다가 궁금한 점이 생겼나요?</p>
-      <a class="action" href="/contact/#support"><span>앱별 지원 보기</span></a>
+      <p>{en ? 'Need a hand with an app?' : '앱을 쓰다가 궁금한 점이 생겼나요?'}</p>
+      <a class="action" href={base + '/contact/#support'}><span>{en ? 'Get support' : '앱별 지원 보기'}</span></a>
     </div>
   </section>
 </SiteLayout>

@@ -1,62 +1,14 @@
 ---
-import Breadcrumbs from '../../../components/Breadcrumbs.astro';
-import ResponsiveImage from '../../../components/ResponsiveImage.astro';
-import SiteLayout from '../../../layouts/SiteLayout.astro';
-import StoreLinks from '../../../components/StoreLinks.astro';
-import { apps, mailtoForApp, type AppInfo } from '../../../data/apps';
+import AppDocument from '../../../components/AppDocument.astro';
+import { apps, type AppInfo } from '../../../data/apps';
 
 export function getStaticPaths() {
-  return apps.map((app) => ({
+  return apps.map(app => ({
     params: { slug: app.slug },
     props: { app },
   }));
 }
 
-interface Props {
-  app: AppInfo;
-}
-
-const { app } = Astro.props;
-const supportModules = import.meta.glob('../../../content/apps/*/support.mdx');
-const supportPath = `../../../content/apps/${app.slug}/support.mdx`;
-const Support = ((await supportModules[supportPath]()) as { default: never }).default;
+interface Props { app: AppInfo }
 ---
-
-<SiteLayout title={`${app.name} 지원`} description={`${app.name} 지원, FAQ, 문의 안내`} image={app.icon}>
-  <header class="section narrow support-header">
-    <Breadcrumbs
-      items={[
-        { label: '홈', href: '/' },
-        { label: '앱', href: '/#apps' },
-        { label: app.name, href: `/apps/${app.slug}` },
-        { label: '지원' },
-      ]}
-    />
-    <div class="support-header__identity">
-      <ResponsiveImage
-        class="support-app-icon"
-        src={app.icon}
-        alt={`${app.name} 앱 아이콘`}
-        width="1024"
-        height="1024"
-        widths={[192, 384]}
-        sizes="88px"
-      />
-      <div>
-        <h1>{app.name} 지원</h1>
-        <p class="lead">{app.summary}</p>
-      </div>
-    </div>
-    <aside class="button-row" aria-label={`${app.name} 지원 요약`}>
-      <a class="button primary" href={mailtoForApp(app)} aria-label={`${app.name} 이메일 문의`}>이메일 문의</a>
-      <StoreLinks app={app} />
-      <a class="button secondary" href={`/apps/${app.slug}`} aria-label={`${app.name} 상세 페이지`}>앱 상세 보기</a>
-      <a class="button subtle" href={app.privacyUrl} aria-label={`${app.name} 개인정보처리방침`}>개인정보처리방침</a>
-    </aside>
-  </header>
-  <section class="section narrow">
-    <article class="prose">
-      <Support />
-    </article>
-  </section>
-</SiteLayout>
+<AppDocument app={Astro.props.app} kind="support" />

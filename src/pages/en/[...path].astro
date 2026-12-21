@@ -1,0 +1,28 @@
+---
+import { englishApps } from '../../data/apps';
+import Home from '../index.astro';
+import Contact from '../contact.astro';
+import Detail from '../apps/[slug].astro';
+import Support from '../apps/[slug]/support.astro';
+import Privacy from '../apps/[slug]/privacy.astro';
+import Terms from '../apps/[slug]/terms.astro';
+
+export function getStaticPaths() {
+  return [
+    { params: { path: undefined }, props: { page: 'home' } },
+    { params: { path: 'contact' }, props: { page: 'contact' } },
+    ...englishApps.flatMap(app => {
+      const pages = ['detail', 'support', 'privacy'];
+      if (app.termsUrl) pages.push('terms');
+      return pages.map(page => ({
+        params: { path: `apps/${app.slug}` + (page === 'detail' ? '' : '/' + page) },
+        props: { page, app },
+      }));
+    }),
+  ];
+}
+
+const views = { home: Home, contact: Contact, detail: Detail, support: Support, privacy: Privacy, terms: Terms };
+const Page = views[Astro.props.page as keyof typeof views];
+---
+<Page app={Astro.props.app} />

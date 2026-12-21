@@ -1,15 +1,16 @@
 ---
-import { isDownloadAvailable, type AppInfo } from '../data/apps';
+import { locale, isDownloadAvailable, type AppInfo } from '../data/apps';
 
 interface Props {
   app: AppInfo;
 }
 
+const { en } = locale(Astro.url);
 const { app } = Astro.props;
 const available = isDownloadAvailable(app);
 ---
 
-<div class="store-links" role="group" aria-label={`${app.name} 다운로드 링크`}>
+<div class="store-links" role="group" aria-label={app.name + (en ? ' downloads' : ' 다운로드 링크')}>
   {
     available && app.appStoreUrl && (
       <a
@@ -17,7 +18,7 @@ const available = isDownloadAvailable(app);
         href={app.appStoreUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`${app.name} App Store에서 다운로드 (새 탭)`}
+        aria-label={en ? `${app.name} on the App Store (opens in new tab)` : `${app.name} App Store에서 다운로드 (새 탭)`}
       >
         <span lang="en">App Store</span>
       </a>
@@ -30,11 +31,11 @@ const available = isDownloadAvailable(app);
         href={app.googlePlayUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`${app.name} Google Play에서 다운로드 (새 탭)`}
+        aria-label={en ? `${app.name} on Google Play (opens in new tab)` : `${app.name} Google Play에서 다운로드 (새 탭)`}
       >
         <span lang="en">Google Play</span>
       </a>
     )
   }
-  {!available && <span class="status-pill" data-status="comingSoon">출시 준비 중</span>}
+  {!available && <span class="status-pill" data-status="comingSoon">{en ? 'Coming soon' : '출시 준비 중'}</span>}
 </div>

@@ -1,6 +1,6 @@
 ---
 import './site.css';
-import { studio } from '../data/apps';
+import { locale, studio } from '../data/apps';
 
 interface Props {
   title: string;
@@ -12,18 +12,46 @@ const { title, description, image = '/favicon.svg' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://sanbal.me');
 const socialImage = new URL(image, Astro.site ?? 'https://sanbal.me');
 const fullTitle = title === studio.name ? title : `${title} | ${studio.name}`;
-const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const { en, base } = locale(Astro.url);
+const koPath = Astro.url.pathname.slice(base.length);
+const pathname = koPath.replace(/\/+$/, '') || '/';
 const isAppsPage = pathname.startsWith('/apps/');
 const isContactPage = pathname === '/contact';
 ---
 
 <!doctype html>
-<html lang="ko">
+<html lang={en ? 'en' : 'ko'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="theme-color" content="#000000" />
+    {pathname !== '/404' && <meta name="page-path" content={koPath} />}
     <script is:inline>
+      const url = new URL(location.href);
+      const selected = url.searchParams.get('lang');
+      let language = (navigator.languages || [navigator.language])
+        .map(tag => tag.toLowerCase().split('-')[0])
+        .find(lang => lang === 'ko' || lang === 'en') || 'en';
+      try {
+        language = localStorage.getItem('language') || language;
+      } catch {}
+      if (selected === 'ko' || selected === 'en') {
+        language = selected;
+        try { localStorage.setItem('language', language); } catch {}
+        url.searchParams.delete('lang');
+        history.replaceState(null, '', url);
+      }
+      const pagePath = document.querySelector('meta[name="page-path"]')?.content;
+      if (!pagePath) {
+        document.documentElement.lang = language;
+      } else if (document.documentElement.lang === 'ko') {
+        const legacy = url.hash === '#english' && url.pathname.startsWith('/apps/voltipop/');
+        if (legacy || language === 'en') {
+          url.pathname = '/en' + pagePath;
+          if (legacy) url.hash = '';
+          location.replace(url);
+        }
+      }
       try {
         if (localStorage.getItem('theme') === 'light') {
           document.documentElement.dataset.theme = 'light';
@@ -46,6 +74,10 @@ const isContactPage = pathname === '/contact';
       href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css"
     />
     {pathname === '/404' ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {pathname !== '/404' && <>
+      <link rel="alternate" hreflang="ko" href={new URL(koPath, Astro.site)} />
+      <link rel="alternate" hreflang="en" href={new URL('/en' + koPath, Astro.site)} />
+    </>}
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta property="og:site_name" content={studio.name} />
@@ -55,7 +87,7 @@ const isContactPage = pathname === '/contact';
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={socialImage} />
     <meta property="og:image:alt" content={description} />
-    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:locale" content={en ? 'en_US' : 'ko_KR'} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
@@ -63,18 +95,22 @@ const isContactPage = pathname === '/contact';
     <meta name="twitter:image:alt" content={description} />
   </head>
   <body>
-    <a class="skip-link" href="#main">본문으로 이동</a>
+    <a class="skip-link" href="#main">{en ? 'Skip to content' : '본문으로 이동'}</a>
     <header class="site-header">
       <div class="wrap toolbar">
-        <a class="brand" href="/" aria-label={`${studio.name} 홈`}>
+        <a class="brand" href={base + '/'} aria-label={studio.name + (en ? ' home' : ' 홈')}>
           {studio.name}<span lang="en">Independent app studio</span>
         </a>
-        <button class="menu" aria-label="메뉴" aria-controls="navigation" aria-expanded="false" hidden></button>
-        <nav id="navigation" lang="en" aria-label="주요 메뉴">
-          <a href="/#apps" aria-current={isAppsPage ? 'location' : undefined}>Apps</a>
-          <a href="/contact/#support">Support</a>
-          <a href="/contact/" aria-current={isContactPage ? 'page' : undefined}>Contact</a>
-          <button class="theme" role="switch" aria-checked="false" aria-label="라이트 모드" hidden></button>
+        <button class="menu" aria-label={en ? 'Menu' : '메뉴'} aria-controls="navigation" aria-expanded="false" hidden></button>
+        <nav id="navigation" lang="en" aria-label={en ? 'Main navigation' : '주요 메뉴'}>
+          <a href={base + '/#apps'} aria-current={isAppsPage ? 'location' : undefined}>Apps</a>
+          <a href={base + '/contact/#support'}>Support</a>
+          <a href={base + '/contact/'} aria-current={isContactPage ? 'page' : undefined}>Contact</a>
+          <a class="language" href={pathname === '/404' ? '?lang=en' : en ? koPath + '?lang=ko' : '/en' + koPath + '?lang=en'}
+            lang={en ? 'ko' : 'en'} hreflang={en ? 'ko' : 'en'} aria-label={en ? '한국어' : 'English'}>
+            {en ? '한국어' : 'EN'}
+          </a>
+          <button class="theme" role="switch" aria-checked="false" aria-label={en ? 'Light mode' : '라이트 모드'} hidden></button>
         </nav>
       </div>
     </header>
@@ -82,12 +118,13 @@ const isContactPage = pathname === '/contact';
       <slot />
     </main>
     <footer>
-      <a class="line" href="#main" aria-label="본문 처음으로"></a>
+      <a class="line" href="#main" aria-label={en ? 'Back to top' : '본문 처음으로'}></a>
       <div class="wordmark" aria-hidden="true">{studio.name}</div>
       <div class="wrap credits">
         <span>© {new Date().getFullYear()} {studio.name}</span>
-        <nav aria-label="소셜 채널">
+        <nav aria-label={en ? 'Social links' : '소셜 채널'}>
           <a href={studio.links.threads} target="_blank" rel="noopener noreferrer">Threads</a>
+          <a href={studio.links.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
           <a href={studio.links.x} target="_blank" rel="noopener noreferrer">X</a>
         </nav>
         <a href={`mailto:${studio.email}`}>{studio.email}</a>
@@ -95,6 +132,20 @@ const isContactPage = pathname === '/contact';
     </footer>
     <script>
       const root = document.documentElement;
+      const languageLink = document.querySelector<HTMLAnchorElement>('.language')!;
+      if (!document.querySelector('meta[name="page-path"]') && root.lang === 'en') {
+        document.title = 'Page not found | sanbal.me';
+        languageLink.href = '?lang=ko';
+        languageLink.lang = languageLink.hreflang = 'ko';
+        languageLink.textContent = languageLink.ariaLabel = '한국어';
+        document.querySelector('.skip-link')!.textContent = 'Skip to content';
+        for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href^="/"]')) {
+          link.pathname = '/en' + link.pathname;
+        }
+      }
+      languageLink.onclick = () => {
+        languageLink.hash = ['#apps', '#support', '#report'].includes(location.hash) ? location.hash : '';
+      };
       const theme = document.querySelector<HTMLButtonElement>('.theme')!;
       theme.hidden = false;
       theme.setAttribute('aria-checked', String(root.dataset.theme === 'light'));

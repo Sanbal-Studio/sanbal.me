@@ -1,0 +1,221 @@
+Sanbal Studio (“the operator”) publishes this policy under Article 30 of Korea’s Personal Information Protection Act to protect personal information and handle complaints promptly. It covers Seureuk on iPhone, including widgets and Shortcuts actions.
+
+## At a glance
+
+- No account or login is required.
+- Your financial records stay on your iPhone and, if you choose, in your own private iCloud storage. We cannot see that storage. Amounts, payee text and exact entry dates are excluded from reports the app sends directly. Anything you include in an inquiry is handled as support information.
+- We process inquiries, usage statistics, crash, error and performance reports and installation and device identifiers through the services in Article 2.
+- There are no ads, payments or IDFA use. We do not collect GPS location. An IP address may provide an approximate country or region.
+- “Send usage statistics” is on by default. You may turn it off at any time to stop new reports. Reports already passed to the SDK may still be sent later and some management communications may continue. See Article 14.
+
+## Article 1. Purposes
+
+We limit processing to responding to inquiries and complaints, contacting you to confirm facts and communicate outcomes, analyzing feature use and navigation to improve the app, and diagnosing crashes, errors and the time needed to save or retrieve entries to improve stability and speed.
+
+We take necessary steps such as separate consent under Article 18 of the Act if purposes change. We do not use statistics or diagnostics for advertising or personalization. Article 15 describes Google Analytics sharing.
+
+## Article 2. Information processed
+
+### 1. Operator processing
+
+| Service | Information and collection |
+| --- | --- |
+| Notion | You enter a required category and message and optionally a reply email and screenshots on the [contact form](https://devksanbal.notion.site/4061406092e9827c83b88156db161a7b?pvs=105) opened from the app. |
+| Email | Messages to contact@sanbal.me include your address, subject, text and any app, device and iOS versions or attachments you provide. |
+| Google Analytics for Firebase | With statistics enabled, the app and Google SDK collect app instance ID, IDFV, device model, iOS and app versions, language, approximate country, region and city inferred from IP, screen views and activity. |
+| Firebase Crashlytics | Crash and error reports include execution path, app state, time, device, OS and app details, Crashlytics installation ID, Firebase installation and session IDs, preceding activity and defined save or retrieval error codes. |
+| Firebase Performance Monitoring | App and SDK measurements include save and retrieval times, startup and runtime state, CPU and memory use, device, OS, app and network details, Firebase installation and session IDs, IP address and inferred country. |
+| Firebase Installations, Remote Config and management | Management traffic for installation identification and performance reporting frequency includes installation ID, device, OS, app and SDK versions, country, language and time zone. |
+
+Support processing relies on Article 15(1)(4) of the Act for entering into or performing a contract at your request. Usage statistics and improvement rely on Article 15(1)(6) only within a reasonable scope closely related to a legitimate interest clearly outweighing the data subject’s rights.
+
+App instance and installation IDs distinguish installations. Apple assigns an IDFV per device to apps from the same vendor. Identifiers vary by device and SDK settings. Analytics, Crashlytics and Performance may use the same installation ID. Reports without names or contact details may still be linked to a device or installation.
+
+App-generated activity records contain only feature names and predefined choices. We do not directly include amounts, payee or source text or its length, exact entry dates, iCloud record IDs, device names, Apple IDs or iCloud account details in analytics or diagnostics. We add only defined error types and numeric codes, without detailed messages or financial content. See the [appendix](#appendix).
+
+Your email, inquiry and screenshots may be stored together. Please omit unnecessary financial or sensitive information and cover personal entries in screenshots.
+
+### 2. On-device financial information
+
+Entries and budgets work on your iPhone. Original amounts, payees and dates are not sent to our servers, collected or read by us. Material you send for support is handled under paragraph 1. If statistics are on, the app sends predefined values such as whether a budget is set, currency and iCloud status as described in the appendix.
+
+The app stores the following on the iPhone:
+
+- Income and expenses, amounts, type, optional free-text payee or source, date and entry ID
+- Monthly budget amounts, currency, first-launch completion and iCloud preference
+- One unsaved draft with amount, payee, type and date, cleared on a fresh launch
+- One previous copy of entries, budgets and currency immediately before replacement by iCloud sync or restore
+- Shortcut request identifiers to prevent duplicate saves and verify results
+
+At first launch, the app derives the initial currency once from the iPhone region setting. It does not use GPS or location permission. Approximate location in reports comes from IP. App-written logs and diagnostics omit raw amounts, payees and account details. Web addresses do not include entry content.
+
+### 3. Optional iCloud sync
+
+Sync is off by default. If enabled, your records, all monthly budgets and currency are saved in your own Apple Account’s private CloudKit database and synchronized between iPhones using that account.
+
+Apple runs this private storage. We cannot read it even with developer tools. It uses your iCloud allowance and is covered by the [Apple Privacy Policy](https://www.apple.com/legal/privacy/). Drafts, per-device sync choices and first-launch status are excluded.
+
+### 4. Internet connections
+
+Opening Settings loads the [app list](https://sanbal.me/api/apps.json) and icons. Policies and support pages open in an in-app browser. Providers may receive IP, request time, browser and device details. Cloudflare Workers serves sanbal.me, GitHub Pages hosts the address used by older versions (sanbal-studio.github.io), and Notion hosts the contact form. Their privacy and cookie policies also apply. We do not link web access records to financial entries.
+
+## Article 3. Children under 14
+
+The app has no registration and does not ask your age. We do not knowingly collect information about children under 14. If we learn that we received it through support, we obtain a legal representative’s consent or promptly destroy it under Article 22-2 of the Act.
+
+## Article 4. Retention
+
+| Information | Period |
+| --- | --- |
+| Notion and email inquiries | Up to one year after resolution. We destroy responses, attachments and related email at the deadline unless statutory retention applies. |
+| Google Analytics events | Two months. Expired data enters Google’s monthly deletion process. |
+| Google Analytics user data | 14 months. New activity restarts retention for that user ID only at user level. |
+| Aggregate reports | Exempt from these retention settings and may remain longer. |
+| Crashlytics | Deletion from live and backup systems begins after 90 days for crash and error diagnostics and related identifiers. |
+| Performance Monitoring | Deletion from live and backup systems begins after 30 days for IP-linked events and 60 days for installation-linked and de-identified performance data. |
+| Firebase installation and management | IDs support Firebase services. Google indicates deletion starts after 270 inactive days. Deleting linked data from live and backup systems after an ID deletion request may take up to 180 days. Analytics deletion is separate. |
+| iPhone data | We do not keep it. It remains until you delete records or the app. Drafts reset on fresh launch. The next replacement overwrites the previous copy. |
+| iCloud data | We do not keep it. It stays in your iCloud until you delete the app data there. |
+
+See [Analytics retention](https://support.google.com/analytics/answer/7667196?hl=en), [Firebase retention](https://firebase.google.com/support/privacy) and [installation management](https://firebase.google.com/docs/projects/manage-installations). Expiration and completed deletion including backups can differ. Turning off statistics does not instantly delete all prior information or installation IDs.
+
+## Article 5. Destruction
+
+We promptly destroy data when its period ends or purpose is fulfilled. We irreversibly delete electronic files, shred or incinerate paper and separate records that law requires us to retain.
+
+## Article 6. Deleting your data
+
+1. Swipe an entry in History to delete it. Undo is briefly available in the same session.
+2. Delete the app to remove all local app data.
+3. To remove iCloud data, open iPhone Settings, your name, iCloud, Manage Storage, then Seureuk.
+4. Apple’s backup policies govern copies in iPhone or iCloud backups.
+
+## Article 7. Third-party disclosure
+
+We do not sell personal information or provide it to advertisers. Articles 9, 10 and 15 describe processing by providers. Outside this scope we meet applicable requirements including consent under Articles 17 and 18 of the Act.
+
+## Article 8. Additional uses
+
+We currently make no additional use or disclosure under Articles 15(3) or 17(4) of the Act.
+
+## Article 9. Processors
+
+Google LLC handles Firebase Analytics, Crashlytics, Performance Monitoring and necessary installation and service management. Notion Labs, Inc. provides the form and stores submissions, optional email addresses and attachments. Google LLC handles Gmail receipt, storage and replies including attachments. The operator receives the inquiry. Your outgoing email provider’s terms and privacy policy apply separately.
+
+We disclose provider or duty changes here. Article 26 governs purpose limitations, safeguards and processor oversight. See [Google Privacy](https://policies.google.com/privacy?hl=en), [Firebase Privacy](https://firebase.google.com/support/privacy) and [Notion Privacy](https://www.notion.com/help/privacy).
+
+## Article 10. International collection and transfers
+
+Article 28-8 applies to processing and storage outside Korea.
+
+- **Google LLC, googlekrsupport@google.com.** Statistics, crash, error, performance and management information under Article 2(1) travels over the network during use and reporting for analysis, troubleshooting, improvement and operation. Google and its providers operate worldwide, including in the US. Processing is not confined to one country. Article 4 retention applies. Disable statistics as described in Article 14 to keep using financial features without new reports.
+- **Notion Labs, Inc., team@makenotion.com.** Category, text, optional email and attachments are sent over the network at submission to receive, store and resolve inquiries. Default storage is in the US unless workspace migration has been completed. Operations and subprocessors may involve other regions. Retention is up to one year after resolution or as required by law. You can skip the form or optional items. Without a reply address an individual reply may be difficult.
+- **Google LLC, Gmail, googlekrsupport@google.com.** The operator receives email. Sender, subject, message and attachments are transferred over the network during correspondence for receipt, storage and replies. Processing may occur worldwide wherever Google and its providers have facilities, including the US. Retention is up to one year after resolution or as required by law. If you do not send email, we cannot handle an inquiry through that email.
+
+See [Google data centers](https://datacenters.google/locations/), [Firebase processing locations](https://firebase.google.com/support/privacy#data_storage_and_processing_locations), [Notion residency](https://www.notion.com/help/data-residency) and [subprocessors](https://trust.notion.com/subprocessors). These lists describe potential regions, not the server handling a particular report.
+
+Contact Article 18’s officer to request that transfers stop. We check the processing and report our response under applicable law. The statistics setting does not control support forms, email or optional iCloud sync.
+
+## Article 11. Safeguards
+
+Under Article 29 we restrict handling to one operator, implement an internal management plan, use account access controls and two-step authentication for support data, apply iOS Data Protection, omit raw financial and account details from logs and lock devices and documents containing inquiries.
+
+## Article 12. Sensitive information
+
+We do not request sensitive information such as health details. Payee or source text stays on your iPhone and optional iCloud and is excluded from direct reporting. Remove or obscure it before sending a message or screenshot.
+
+## Article 13. Pseudonymous data
+
+We protect information associated with installation and device IDs even without names. We do not combine statistics or diagnostics with support records to identify individuals.
+
+## Article 14. Automatic collection and opting out
+
+The app includes Google Analytics for Firebase, Crashlytics, Performance Monitoring and related SDKs for Article 2(1) processing. It uses device and installation identifiers, without IDFA or advertising SDKs. See Article 2(4) for external pages.
+
+**Settings → Send usage statistics** is on at first installation. Turning it off stops the app from handing new analytics, error reports and performance measurements to Google SDKs. The choice survives relaunch. When starting with the setting off, the app does not initialize those SDKs. It clears queued Shortcut events and queues no new ones while off.
+
+**Reports already handed to Google SDKs may still be sent later.** Disabling does not cancel all work underway or all installation and configuration management traffic. Local crash records and existing server data are not all erased immediately. Article 4 applies.
+
+This choice covers statistics and crash, error and performance diagnostics together. Entries, budgets, widgets, Shortcuts and iCloud sync remain available.
+
+## Article 15. Third-party activity information
+
+Google processes Article 2 and appendix activity for analytics and diagnostics. We do not personalize ads, use Google signals or link a Google Ads account.
+
+Google Analytics sharing for Google products and services is off. Modeling contributions and business insights, technical support and recommendations for the business are on. Google may aggregate data with other sites and apps, access account data for support and make recommendations. See [sharing settings](https://support.google.com/analytics/answer/1011397?hl=en). Linking events by installation or device differs from tracking across companies’ apps and sites for advertising.
+
+## Article 16. Rights and representatives
+
+Under Articles 35–37 you may request access, correction, deletion, suspension or consent withdrawal at any time. Email contact@sanbal.me directly or through a legal representative or authorized agent under Article 38. We respond promptly. Statutory grounds may limit access or suspension. We explain denials and how to object.
+
+We cannot access or delete data held solely on your iPhone or iCloud. Review, edit or delete it yourself as described in Article 6. Article 14 explains how to stop new reports. We do not directly link reports to names or contact details, so locating your report may be difficult. We review what we can verify and tell you the outcome. Article 4 governs expired data.
+
+We check only what we need to locate a support record for access, correction or deletion. If no email was given, we may need the message or submission time.
+
+## Article 17. Automated decisions
+
+We do not use fully automated systems to make decisions with significant effects on your rights or duties. Remaining budget is a simple calculation from your inputs.
+
+## Article 18. Privacy officer and complaints
+
+김현균 oversees processing, complaints and remedies. Email [contact@sanbal.me](mailto:contact@sanbal.me).
+
+## Article 19. Domestic representative
+
+The operator is based in Korea and is not subject to domestic representative designation.
+
+## Article 20. Remedies
+
+- Personal Information Dispute Mediation Committee — 1833-6972, www.kopico.go.kr
+- Privacy Infringement Report Center — 118, privacy.kisa.or.kr
+- Supreme Prosecutors’ Office — 1301, www.spo.go.kr
+- National Police Agency — 182, ecrm.police.go.kr
+
+## Article 21. Fixed video devices
+
+We do not operate fixed video information processing devices.
+
+## Article 22. Mobile video devices
+
+We do not operate mobile video information processing devices.
+
+## Article 23. Other commitments
+
+No registration or login is required. iCloud sync is off by default. Financial features do not ask for camera, photo, contact, location or microphone access. Attaching a screenshot to the external form sends the selected file as inquiry information.
+
+## Article 24. Changes
+
+We published this correction on November 18, 2026 to the [policy effective November 14, 2026](https://github.com/Sanbal-Studio/sanbal.me/blob/a55b070245fcdefbeaf024fb2667481507e05a82/src/content/apps/seureuk/privacy.mdx). We announce changes on the policy page in Settings before they take effect.
+
+The correction covers diagnostics, identifiers, IP-derived location and the Notion form, distinguishes two-month event retention from renewable 14-month user retention and aggregate data, specifies the 90-, 30- and 60-day diagnostic periods, clarifies opt-out limits and Google sharing, Notion and Gmail, and removes draft restoration from the event list.
+
+## Appendix
+
+Diagnostics and management data appear separately in Article 2(1). Google also processes identifiers and device details. Direct events exclude amounts including remaining budget, payee text and length, precise dates, over-budget status, iCloud record IDs, device names, Apple and iCloud accounts and detailed error descriptions.
+
+Shortcut events temporarily store predefined choices on iPhone. On the next app open they are passed to the Google SDK and removed from the queue. This does not confirm server delivery. No new events are queued while statistics are off.
+
+### Automatic Firebase events
+
+First launch after installation, session start, screen type, app instance ID, IDFV, model, iOS and app versions, language and IP-derived approximate country, region and city.
+
+### App events and values
+
+| Event | Values |
+| --- | --- |
+| First budget step | Saved or skipped |
+| First iCloud step | On or off, success |
+| First home after setup | Budget set, iCloud enabled |
+| First and later saves | Expense or income, home, widget or Shortcut, whether payee supplied, entry age (today, one day, 2–7 days, 8–31 days or older), Shortcut delay (same day, one day, two or more days) |
+| Edit | Expense or income, whether date changed |
+| Delete or undo | Expense or income |
+| Budget saved in Settings | Whether no budget existed before |
+| iCloud change | On or off, success, numeric system error code and type on failure |
+| Currency change | Previous and new currency (KRW, USD, JPY or EUR) |
+| Widget launch | Open |
+| Policy or support page | Page opened |
+| History month change | Previous or next month |
+
+### User properties
+
+Budget set, iCloud enabled and widget installed (yes or no), and currency (KRW, USD, JPY or EUR).

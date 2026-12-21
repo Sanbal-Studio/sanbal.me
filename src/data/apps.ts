@@ -1,9 +1,11 @@
+import english from './en.json';
 import siteContent from './apps.json';
 
 export type AppStatus = 'published' | 'comingSoon';
 
 export interface StudioLinkSet {
   threads: string;
+  instagram: string;
   x: string;
 }
 
@@ -32,7 +34,6 @@ export interface AppInfo {
   screenshots: AppScreenshot[];
   appStoreUrl: string;
   googlePlayUrl: string;
-  supportEmail?: string;
   supportUrl: string;
   privacyUrl: string;
   termsUrl?: string;
@@ -52,14 +53,33 @@ export function getAppBySlug(slug: string) {
   return apps.find((app) => app.slug === slug);
 }
 
-export function mailtoForApp(app: AppInfo) {
-  const recipient = app.supportEmail ?? studio.email;
-  const subject = encodeURIComponent(`[${app.name}] 문의`);
-  const body = encodeURIComponent(
-    `${app.name} 관련 문의입니다.\n\n사용 중인 기기와 앱 버전:\n문의 내용:`,
-  );
+export function locale(url: URL) {
+  const en = url.pathname.startsWith('/en/');
+  return { en, base: en ? '/en' : '' };
+}
 
-  return `mailto:${recipient}?subject=${subject}&body=${body}`;
+export const englishApps = apps.map((app): AppInfo => {
+  const translations = english[app.slug as keyof typeof english];
+  const { name, tagline, summary, alts } = translations;
+  return {
+    ...app,
+    name, tagline, summary,
+    appStoreUrl: app.appStoreUrl.replace('/kr/app/', '/app/'),
+    supportUrl: '/en' + app.supportUrl,
+    privacyUrl: '/en' + app.privacyUrl,
+    termsUrl: app.termsUrl && '/en' + app.termsUrl,
+    screenshots: 'localizedScreenshots' in translations && translations.localizedScreenshots
+      ? alts.map((alt, i) => ({ alt, src: `/assets/apps/${app.slug}/screenshot_${i + 1}-en.png` }))
+      : app.screenshots.map((shot, i) => ({ ...shot, alt: alts[i] })),
+  };
+});
+
+export function mailtoForApp(app: AppInfo, en: boolean) {
+  const subject = encodeURIComponent(`[${app.name}] ${en ? 'Support' : '문의'}`);
+  const body = encodeURIComponent(en
+    ? `I have a question about ${app.name}.\n\nDevice and app version:\nQuestion:`
+    : `${app.name} 관련 문의입니다.\n\n사용 중인 기기와 앱 버전:\n문의 내용:`);
+  return `mailto:${studio.email}?subject=${subject}&body=${body}`;
 }
 
 export function isDownloadAvailable(app: AppInfo) {

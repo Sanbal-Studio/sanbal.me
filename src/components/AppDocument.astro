@@ -1,0 +1,63 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import ResponsiveImage from './ResponsiveImage.astro';
+import StoreLinks from './StoreLinks.astro';
+import { locale, mailtoForApp, type AppInfo } from '../data/apps';
+
+interface Props {
+  app: AppInfo;
+  kind: 'support' | 'privacy' | 'terms';
+}
+
+const { app, kind } = Astro.props;
+const { en, base } = locale(Astro.url);
+const titles = {
+  support: en ? 'Support' : '지원',
+  privacy: en ? 'Privacy Policy' : '개인정보처리방침',
+  terms: en ? 'Terms of Service' : '이용약관',
+};
+const leads = {
+  support: app.summary,
+  privacy: en ? 'Learn what information the app uses and how to manage your choices.' : '앱을 사용하며 처리되는 정보와 이용자에게 보장되는 선택권을 안내합니다.',
+  terms: en ? 'Your rights and responsibilities when using the service.' : '서비스 이용과 관련한 회사와 이용자의 권리·의무를 안내합니다.',
+};
+const detail = `${base}/apps/${app.slug}/`;
+const docs = import.meta.glob('../content/apps/*/*.mdx');
+const path = `../content/apps/${app.slug}/${kind}${en ? '.en' : ''}.mdx`;
+const Content = ((await docs[path]()) as { default: never }).default;
+---
+
+<SiteLayout title={`${app.name} ${titles[kind]}`} description={leads[kind]} image={app.icon}>
+  <header class="section narrow">
+    <Breadcrumbs items={[
+      { label: en ? 'Home' : '홈', href: base + '/' },
+      { label: en ? 'Apps' : '앱', href: base + '/#apps' },
+      { label: app.name, href: detail },
+      { label: titles[kind] },
+    ]} />
+    <div class="policy-header__identity">
+      <ResponsiveImage class="app-icon" src={app.icon} alt="" width="1024" height="1024" widths={[192,384]} sizes="76px" />
+      <div>
+        <h1>{app.name} {titles[kind]}</h1>
+        <p class="lead">{leads[kind]}</p>
+        <div class="button-row">
+          {kind === 'support' ? <>
+            <a class="button primary" href={mailtoForApp(app, en)}>{en ? 'Email support' : '이메일 문의'}</a>
+            <StoreLinks app={app} />
+            <a class="button" href={detail}>{en ? 'App details' : '앱 상세 보기'}</a>
+            <a class="button subtle" href={app.privacyUrl}>{titles.privacy}</a>
+          </> : <>
+            <a class="button" href={app.supportUrl}>{titles.support}</a>
+            <a class="button subtle" href={mailtoForApp(app, en)}>{en ? 'Contact us' : '이메일 문의'}</a>
+          </>}
+        </div>
+      </div>
+    </div>
+  </header>
+  <section class="section narrow">
+    <article class="prose" id={en ? 'english' : undefined}>
+      <Content />
+    </article>
+  </section>
+</SiteLayout>

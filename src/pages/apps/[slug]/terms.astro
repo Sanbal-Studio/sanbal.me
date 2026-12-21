@@ -1,71 +1,14 @@
 ---
-import Breadcrumbs from '../../../components/Breadcrumbs.astro';
-import ResponsiveImage from '../../../components/ResponsiveImage.astro';
-import SiteLayout from '../../../layouts/SiteLayout.astro';
-import { apps, mailtoForApp, type AppInfo } from '../../../data/apps';
+import AppDocument from '../../../components/AppDocument.astro';
+import { apps, type AppInfo } from '../../../data/apps';
 
 export function getStaticPaths() {
-  const termsModules = import.meta.glob('../../../content/apps/*/terms.mdx');
-
-  return apps
-    .filter((app) => `../../../content/apps/${app.slug}/terms.mdx` in termsModules)
-    .map((app) => ({
-      params: { slug: app.slug },
-      props: { app },
-    }));
+  return apps.filter(app => app.termsUrl).map(app => ({
+    params: { slug: app.slug },
+    props: { app },
+  }));
 }
 
-interface Props {
-  app: AppInfo;
-}
-
-const { app } = Astro.props;
-const termsModules = import.meta.glob('../../../content/apps/*/terms.mdx');
-const termsPath = `../../../content/apps/${app.slug}/terms.mdx`;
-const Terms = ((await termsModules[termsPath]()) as { default: never }).default;
+interface Props { app: AppInfo }
 ---
-
-<SiteLayout
-  title={`${app.name} 이용약관`}
-  description={`${app.name} 서비스 이용약관`}
-  image={app.icon}
->
-  <header class="section narrow policy-header">
-    <Breadcrumbs
-      items={[
-        { label: '홈', href: '/' },
-        { label: '앱', href: '/#apps' },
-        { label: app.name, href: `/apps/${app.slug}` },
-        { label: '이용약관' },
-      ]}
-    />
-    <div class="policy-header__identity">
-      <ResponsiveImage
-        class="policy-app-icon"
-        src={app.icon}
-        alt={`${app.name} 앱 아이콘`}
-        width="1024"
-        height="1024"
-        widths={[192, 384]}
-        sizes="72px"
-      />
-      <div class="policy-header__copy">
-        <p class="eyebrow" lang="en">Terms of Service</p>
-        <h1>
-          <span>{app.name}</span>
-          <span>이용약관</span>
-        </h1>
-        <p class="lead">서비스 이용과 관련한 회사와 이용자의 권리·의무를 안내합니다.</p>
-        <div class="button-row">
-          <a class="button secondary" href={app.supportUrl} aria-label={`${app.name} 지원 페이지`}>지원 페이지</a>
-          <a class="button subtle" href={mailtoForApp(app)} aria-label={`${app.name} 이메일 문의`}>문의</a>
-        </div>
-      </div>
-    </div>
-  </header>
-  <section class="section narrow">
-    <article class="prose">
-      <Terms />
-    </article>
-  </section>
-</SiteLayout>
+<AppDocument app={Astro.props.app} kind="terms" />

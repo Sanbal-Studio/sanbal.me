@@ -1,0 +1,150 @@
+> Pre-release draft based on the current Frep iOS implementation. The operator must confirm and update the outstanding items before publication.
+
+## 1. Controller
+
+- Service: Frep
+- Controller, representative and business address: pending confirmation
+- Privacy officer’s name, position and phone: pending confirmation
+- Privacy inquiries: [contact@sanbal.me](mailto:contact@sanbal.me)
+
+The privacy officer oversees processing and handles questions and rights requests.
+
+## 2. Information processed
+
+Frep is designed for use without registration.
+
+| Category | Data | Source and purpose |
+| --- | --- | --- |
+| Images | Original lineup or timetable image, filename and hash | You select a file from Photos or Files for extraction, duplicate detection and caching |
+| Festival | Name, year, image type, dates, stages, start and end times, warnings and confidence | Analysis and your edits support scheduling, reminders and reanalysis |
+| Artists | Name, search name, ID, verification, favorites and profile image URL | Analysis, your review and music queries help identify artists, find tracks and schedule alerts |
+| Playlists | Track and album titles, track, artist and album IDs, music and artwork URLs and selected dates | Music queries and export requests create and export playlists |
+| Alerts | Favorite artists, set times, lead time and enabled status | Your settings schedule local alerts |
+| App settings | Remote values for links and support email | Firebase Remote Config supplies current support, terms and privacy links |
+| Operations | Client request ID, function, status, image type and count, cache hits, errors, timestamps and anonymous call ID | Firebase Functions and logs prevent duplicates, diagnose faults, manage costs and volume and maintain stability |
+| Music authorization | YouTube OAuth access and refresh tokens and expiration | Google authorization on YouTube Music export lets us create a playlist on your behalf |
+
+We do not collect resident registration, passport or driver’s license numbers, health or biometric data, or financial account information. Select images containing other people’s names, faces or contact details only to the extent necessary.
+
+The current app does not enable accounts, email registration, phone verification, Firebase Analytics, ad-ID-based personalization or AdMob. We will disclose data and purposes before adding these features.
+
+### Festival news notifications
+
+For new events and changes to saved official events, we send Firebase Functions an APNs device token, random installation ID, notification permission and category preferences, app language and saved official event IDs and revisions. This excludes user-created event IDs and names, artist favorites and location. We send subscriptions only with OS permission and saved-event alerts enabled. Disabling them replaces the list with an empty one. Tokens are excluded from ads and analytics events.
+
+Server tokens and subscriptions are eligible for delivery for 60 days from the last sync, followed by asynchronous Firestore TTL cleanup. Invalid tokens are discarded upon delivery feedback. Candidates and outbox entries expire after 30 days and individual delivery records after 24 hours. TTL deletion may occur later, but expired subscriptions and alerts cannot be used for delivery.
+
+Disabling alerts or deleting a saved event takes effect on the next server sync. If offline, the app displays a resync notice and retries at next activation. OS notification restrictions prevent display.
+
+## 3. Purposes
+
+We analyze selected images for festival name, year, artists, dates, stages and set times. You can review and edit results. We look up confirmed artists and tracks, build playlists for selected dates and artists in Apple Music or YouTube Music and schedule local reminders before favorite artists play.
+
+We detect duplicate images and requests, check errors, cancellations, retries and caches for quality and security, and maintain current support, terms and policy links.
+
+Automated extraction, search and recommendations do not make decisions with legal or significant effects on eligibility, credit, employment, insurance, housing or education.
+
+## 4. Retention
+
+| Data | Period |
+| --- | --- |
+| Local festival, image, artist, performance and playlist data | Until you delete the festival. Deleting the app or resetting data may remove local copies. |
+| Local alert preferences and scheduled alerts | Until changed or the festival is deleted. Scheduled alerts are removed from the system notification center. |
+| YouTube OAuth tokens | Until expiration, disconnection or revocation. Tokens are in iOS Keychain. The operator does not store raw tokens. |
+| Firebase Functions request documents | 24 hours for deduplication and retries |
+| Media cache | Default expiration of 30 days for artist profiles and YouTube IDs, 14 days for tracks and six hours for unsuccessful lookups |
+| Shared festival and image extraction cache | Pending confirmation. Final retention and deletion jobs must be established before launch. |
+| Operational logs | Pending confirmation under Firebase, Google Cloud and internal settings. No original images, Base64 images, API keys or raw OAuth tokens in logs. |
+
+We separate legally required information until the statutory period ends and then promptly destroy it. No payment implementation processing e-commerce transaction records was identified in the current repository.
+
+## 5. Destruction
+
+We destroy information promptly when the retention period ends or its purpose is fulfilled. Deleting a festival removes its local JSON, managed image files and scheduled alerts.
+
+Deleting a festival on your device does not automatically delete shared server extraction results as account-linked data. For cache removal, email contact@sanbal.me with enough information to identify the item and processing time.
+
+We delete electronic files in a way that makes recovery difficult, remove iOS Keychain tokens after confirming disconnection or revocation, and use expiry policies, deletion jobs and secure storage deletion for server caches and logs.
+
+## 6. Third-party disclosures
+
+In principle we do not sell personal information or provide it for advertising. The following transfers may occur when you invoke a feature or service operation requires it.
+
+- Google Cloud and Firebase receive selected images, hashes, results, requests and errors during image analysis or media lookups for Functions, shared Firestore caching and reliability.
+- Google Gemini API receives selected images and analysis requests at analysis time to classify and extract information.
+- Apple Music and MusicKit receive artist and track queries, catalog IDs and permission status when you use Apple Music to find songs or make playlists.
+- Google OAuth and YouTube Data API receive authorization information, artist and song searches, YouTube IDs and playlist requests when you use YouTube Music.
+- Deezer API receives artist queries and public music IDs for supplemental public profile lookups when Apple Music or YouTube does not find an artist.
+
+Providers may process information under their policies. If you skip Apple Music or YouTube Music features, the corresponding transmissions do not occur.
+
+## 7. Processors
+
+| Provider | Work and data | Retention |
+| --- | --- | --- |
+| Google Firebase and Cloud | Functions, Firestore caching, Remote Config and logs using images, results, request IDs, errors and processing data | Feature expiry and Cloud settings |
+| Google Gemini API | Image and request analysis | Google API processing and retention policies |
+| Apple | Catalog lookup and library playlist creation using searches, authorization and playlist requests | Apple policies and your Apple Music settings |
+| Google | OAuth and YouTube Data API using tokens, music queries and playlist requests | Google policies and token expiration or revocation |
+
+Processing contracts address protection, purpose limits, access, subcontracting, incident notice and destruction. We announce changes to providers or duties here.
+
+## 8. International transfers
+
+Google services in the US and their service regions may receive images, hashes, festival, artist, track, request and error data during HTTPS API requests for extraction, search, caching and operations. Apple in the US and its designated regions may receive artist and track searches and playlist requests during MusicKit or Apple API calls.
+
+You can avoid these transfers by skipping image analysis and external music features. We update this policy for changes to recipients, countries, purposes and retention.
+
+## 9. Rights and responsibilities
+
+You can request access, correction, deletion, suspension, transfer, or an explanation or reprocessing of automated results. Email contact@sanbal.me with your request, feature, time and reply address. We verify identity before acting. Send only necessary details. Do not send registration numbers, passwords, raw OAuth tokens or original images.
+
+Law or the rights of others may limit requests. We explain restrictions and objections. Keep your details current and avoid uploading unnecessary information about others.
+
+Whether statutory transfer requirements apply and whether automatic transfer will be available remain unconfirmed. Where applicable, we provide data within reason or explain available legal methods.
+
+## 10. Privacy officer and access requests
+
+The officer’s name, position and phone remain unconfirmed. Frep’s privacy contact handles access and rights requests at contact@sanbal.me.
+
+The operator gives the officer authority and resources to oversee processing and protect users. The draft reflects the ultimate responsibility of the proprietor or representative under Article 30-3 of Korea’s Personal Information Protection Act, effective September 11, 2026.
+
+## 11. Safeguards
+
+We use HTTPS, app-private JSON and image storage and iOS Keychain for YouTube tokens. Raw tokens are excluded from server storage and logs. Mobile clients cannot read or write Firestore directly. Access goes through Functions.
+
+Gemini, Apple and YouTube secrets stay in server secret storage outside app code and tracked files. Operational logs exclude original and Base64 images, prompts and raw responses. We check input structure, size, file type and hash, restrict error responses to exclude secrets and source data, limit access by role and review access logs and security.
+
+## 12. AI and automated processing
+
+AI and automated logic use visible text, requested image type, confirmed artist names and public search results. We transmit the image, extract its type and festival data, query music services and display draft festival, artist, set and track information and recommendations.
+
+You can confirm, edit or exclude names and request reanalysis. Automation does not decide your legal status, property, employment, credit, insurance, education or housing.
+
+## 13. Cookies and behavioral information
+
+The iOS app does not currently use advertising cookies, IDFA for personalized ads or Firebase Analytics behavioral analysis. Links open support, the App Store or music services. External sites may handle cookies, logs and behavior under their own policies and settings. We will disclose items, purposes, retention and opt-out options before adding analytics, advertising SDKs or web cookies.
+
+## 14. Children under 14
+
+Frep is not designed primarily for children under 14. If we discover collection without a legal representative’s consent, we verify and promptly delete the information. Representatives can request access, correction, deletion or suspension at contact@sanbal.me.
+
+## 15. Incidents
+
+For suspected or confirmed leaks we block access, investigate, prevent further disclosure, recover, report to authorities and notify users. Scope, content and timing follow applicable law, including the expanded notification provisions effective September 11, 2026.
+
+- Privacy Infringement Report Center — privacy.kisa.or.kr, 118
+- Personal Information Dispute Mediation Committee — www.kopico.go.kr, 1833-6972
+- Police Cybercrime Reporting System — ecrm.police.go.kr, 182
+
+## 16. Changes
+
+We may update this policy when laws, features, processors, transfer recipients or retention change. We announce material changes before they take effect using the policy link and revision date in Settings.
+
+Version 0.1, July 23, 2026 — draft based on the current implementation.
+
+## 17. Items to confirm before launch
+
+The operator must finalize business identity, representative, address and officer details, shared cache retention and cleanup, Firebase and Cloud retention and regions, Apple, Google and Deezer processing and transfer contracts and notices, YouTube disconnection and token deletion controls, and purchaser IDs, transactions and App Store processing if purchases are introduced. The final policy URL must be added to Remote Config and App Store metadata.
+
+[Personal Information Protection Act, Articles 30 and 30-3](https://www.law.go.kr/법령/개인정보보호법) · [PIPC drafting guidance, April 2025](https://www.pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=D010030000&nttId=11134)
