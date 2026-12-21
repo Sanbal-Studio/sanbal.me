@@ -1,6 +1,6 @@
-# sanbal-studio-site
+# sanbal.me
 
-Astro 기반 Sanbal Studio 사이트 프로젝트입니다.
+[sanbal.me](https://sanbal.me)에서 앱 소개, 다운로드, 지원, 개인정보처리방침과 이용약관을 제공하는 Astro 사이트입니다.
 
 ## Environment
 
@@ -32,7 +32,7 @@ curl https://sanbal.me/api/apps.json
       "name": "Picmory",
       "iconUrl": "https://sanbal.me/assets/apps/picmory/icon.png",
       "appstoreUrl": "https://apps.apple.com/kr/app/picmory/id6476240673",
-      "playstoreUrl": ""
+      "playstoreUrl": "https://play.google.com/store/apps/details?id=com.sanbalstudio.picmory"
     }
   ]
 }
@@ -40,7 +40,7 @@ curl https://sanbal.me/api/apps.json
 
 ## Deployment
 
-운영 사이트 https://sanbal.me 는 Cloudflare Workers Builds에서 GitHub 저장소의 `main` 브랜치를 연결해 배포합니다.
+운영 사이트 https://sanbal.me 는 Cloudflare Workers Builds에서 [Sanbal-Studio/sanbal.me](https://github.com/Sanbal-Studio/sanbal.me)의 `main` 브랜치를 연결해 배포합니다.
 기존 Worker `sanbal-studio`의 Settings → Builds에서 다음과 같이 설정합니다.
 
 - Production branch: `main`
@@ -48,5 +48,5 @@ curl https://sanbal.me/api/apps.json
 - Build command: `pnpm run build`
 - Deploy command: `npx --yes cf@1.1.0 deploy ./dist`
 
-GitHub Actions의 `.github/workflows/pages.yml`은 기존 앱을 위해 GitHub Pages에 JSON API와 정적 파일을 유지하고 HTML 페이지를 새 도메인의 같은 경로로 연결합니다.
+GitHub Pages에서 제공하는 프로젝트 경로는 `https://sanbal-studio.github.io/sanbal.me/`입니다. 저장소 이름 변경으로 기존 루트 경로는 더 이상 제공되지 않습니다. 앱에는 `https://sanbal.me`를 기준으로 한 URL을 사용합니다.
 Cloudflare 배포용 인증 정보는 GitHub에 저장할 필요가 없습니다.

@@ -64,88 +64,8 @@ const Terms = ((await termsModules[termsPath]()) as { default: never }).default;
     </div>
   </header>
   <section class="section narrow">
-    <article class="prose policy-document">
+    <article class="prose">
       <Terms />
     </article>
   </section>
 </SiteLayout>
-
-<style>
-  .policy-header {
-    display: grid;
-    gap: var(--space-8);
-  }
-
-  .policy-header__identity {
-    align-items: start;
-    display: grid;
-    gap: var(--space-6);
-    grid-template-columns: auto minmax(0, 1fr);
-    min-width: 0;
-  }
-
-  :global(.policy-app-icon) {
-    border-radius: var(--radius-artifact);
-    box-shadow: var(--shadow-elevated);
-    height: var(--size-icon-md);
-    overflow: hidden;
-    width: var(--size-icon-md);
-  }
-
-  .policy-header__copy {
-    display: grid;
-    gap: var(--space-4);
-    justify-items: start;
-    min-width: 0;
-  }
-
-  .policy-header h1 {
-    font-size: var(--text-h1);
-    text-wrap: balance;
-  }
-
-  .policy-header h1 span {
-    display: block;
-  }
-
-  .policy-header .eyebrow,
-  .policy-header .lead {
-    margin: 0;
-  }
-
-  .policy-header .lead {
-    text-wrap: pretty;
-  }
-
-  .policy-document {
-    background: var(--color-surface);
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-panel);
-    min-width: 0;
-    padding: clamp(var(--space-6), 4vw, var(--space-12));
-  }
-
-  .policy-document :global(a),
-  .policy-document :global(code),
-  .policy-document :global(pre) {
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-
-  .policy-document :global(pre),
-  .policy-document :global(table) {
-    max-width: 100%;
-    overflow-x: auto;
-  }
-
-  .policy-document :global(table) {
-    display: block;
-    overscroll-behavior-inline: contain;
-  }
-
-  @media (max-width: 680px) {
-    .policy-header__identity {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>

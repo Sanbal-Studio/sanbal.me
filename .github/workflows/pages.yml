@@ -1,4 +1,4 @@
-name: Deploy legacy GitHub Pages
+name: Deploy GitHub Pages redirects
 
 on:
   push:
@@ -43,12 +43,12 @@ jobs:
       - name: Build site
         run: pnpm build
 
-      - name: Redirect legacy Pages URLs while preserving API and assets
+      - name: Redirect project Pages URLs while preserving API and assets
         run: |
           find dist -name index.html | while read -r file; do
             path=${file#dist}
             url="https://sanbal.me${path%index.html}"
-            printf '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=%s"><link rel="canonical" href="%s"><a href="%s">Sanbal Studio</a>' "$url" "$url" "$url" > "$file"
+            printf '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=%s"><link rel="canonical" href="%s"><a href="%s">sanbal.me</a>' "$url" "$url" "$url" > "$file"
           done
 
       - name: Upload Pages artifact
@@ -64,6 +64,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy legacy GitHub Pages
+      - name: Deploy GitHub Pages redirects
         id: deployment
         uses: actions/deploy-pages@v5

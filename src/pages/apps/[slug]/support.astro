@@ -23,7 +23,7 @@ const Support = ((await supportModules[supportPath]()) as { default: never }).de
 ---
 
 <SiteLayout title={`${app.name} 지원`} description={`${app.name} 지원, FAQ, 문의 안내`} image={app.icon}>
-  <header class="section support-header">
+  <header class="section narrow support-header">
     <Breadcrumbs
       items={[
         { label: '홈', href: '/' },
@@ -47,116 +47,16 @@ const Support = ((await supportModules[supportPath]()) as { default: never }).de
         <p class="lead">{app.summary}</p>
       </div>
     </div>
-  </header>
-  <section class="section support-layout">
-    <aside class="support-panel" aria-label={`${app.name} 지원 요약`}>
+    <aside class="button-row" aria-label={`${app.name} 지원 요약`}>
       <a class="button primary" href={mailtoForApp(app)} aria-label={`${app.name} 이메일 문의`}>이메일 문의</a>
       <StoreLinks app={app} />
       <a class="button secondary" href={`/apps/${app.slug}`} aria-label={`${app.name} 상세 페이지`}>앱 상세 보기</a>
       <a class="button subtle" href={app.privacyUrl} aria-label={`${app.name} 개인정보처리방침`}>개인정보처리방침</a>
     </aside>
-    <article class="prose support-document">
+  </header>
+  <section class="section narrow">
+    <article class="prose">
       <Support />
     </article>
   </section>
 </SiteLayout>
-
-<style>
-  .support-header {
-    display: grid;
-    gap: var(--space-8);
-  }
-
-  .support-header__identity {
-    align-items: center;
-    display: grid;
-    gap: var(--space-6);
-    grid-template-columns: auto minmax(0, 1fr);
-    min-width: 0;
-  }
-
-  :global(.support-app-icon) {
-    border-radius: var(--radius-artifact);
-    box-shadow: var(--shadow-elevated);
-    height: var(--size-icon-lg);
-    overflow: hidden;
-    width: var(--size-icon-lg);
-  }
-
-  .support-header h1 {
-    font-size: var(--text-h1);
-    text-wrap: balance;
-  }
-
-  .support-header .lead {
-    margin: var(--space-3) 0 0;
-    text-wrap: pretty;
-  }
-
-  .support-layout {
-    align-items: start;
-    display: grid;
-    gap: var(--space-12);
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  }
-
-  .support-panel {
-    background: var(--color-surface);
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-panel);
-    box-shadow: var(--shadow-elevated);
-    display: grid;
-    gap: var(--space-3);
-    min-width: 0;
-    padding: var(--space-6);
-    position: sticky;
-    top: calc(var(--header-height) + var(--space-6));
-  }
-
-  .support-panel :global(.store-links) {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  .support-document {
-    background: var(--color-surface);
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-panel);
-    min-width: 0;
-    padding: clamp(var(--space-6), 4vw, var(--space-12));
-  }
-
-  .support-document :global(a) {
-    overflow-wrap: anywhere;
-    word-break: keep-all;
-  }
-
-  .support-document :global(code),
-  .support-document :global(pre) {
-    overflow-wrap: anywhere;
-    word-break: keep-all;
-  }
-
-  .support-document :global(pre),
-  .support-document :global(table) {
-    max-width: 100%;
-    overflow-x: auto;
-  }
-
-  @media (max-width: 900px) {
-    .support-layout {
-      grid-template-columns: 1fr;
-    }
-
-    .support-panel {
-      position: static;
-    }
-  }
-
-  @media (max-width: 680px) {
-    .support-header__identity {
-      align-items: start;
-      grid-template-columns: 1fr;
-    }
-  }
-</style>

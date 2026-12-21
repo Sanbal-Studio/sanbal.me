@@ -5,251 +5,124 @@ import type { AppInfo } from '../data/apps';
 
 interface Props {
   app: AppInfo;
-  wide?: boolean;
+  index: number;
 }
 
-const { app, wide = false } = Astro.props;
-const preview = app.screenshots[0];
+const { app, index } = Astro.props;
 ---
 
-<article class:list={['app-card', { 'app-card--wide': wide }]} data-app={app.slug}>
-  <a class="app-card__main" href={`/apps/${app.slug}`} aria-label={`${app.name} 상세 페이지 보기`}>
-    <div class="app-card__copy">
-      <div class="app-card__identity">
-        <ResponsiveImage
-          class="app-card__icon"
-          src={app.icon}
-          alt={`${app.name} 앱 아이콘`}
-          width="1024"
-          height="1024"
-          widths={[192, 384]}
-          sizes="88px"
-          loading="lazy"
-        />
-        <div>
-          <span class="status-pill" data-status={app.status}>
-            {app.status === 'published' ? '공개 중' : '출시 준비 중'}
-          </span>
-          <h3>{app.name}</h3>
-        </div>
-      </div>
-      <p>{app.summary}</p>
-      <span class="app-card__detail" aria-hidden="true">
-        앱 상세 보기
-        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path>
-        </svg>
-      </span>
+<article>
+  <a class="cover" href={`/apps/${app.slug}/`} aria-label={`${app.name} 상세 페이지 보기`}>
+    <img class="photo" src={`/assets/apps/${app.slug}/cover.webp`} alt="" loading={index < 2 ? 'eager' : 'lazy'} />
+    <span class="number" aria-hidden="true">N° — {String(index + 1).padStart(2, '0')}</span>
+    <ResponsiveImage class="icon" src={app.icon} alt="" width="1024" height="1024" widths={[192, 384]} sizes="96px" />
+    <div class="caption">
+      <h3>{app.name}{app.status === 'comingSoon' && <small>출시 준비 중</small>}</h3>
+      <p>{app.tagline}</p>
     </div>
-    {
-      preview && (
-        <div
-          class="app-card__media"
-          style={`--screenshot-ratio: ${preview.width ?? 1320} / ${preview.height ?? 2868}`}
-        >
-          <ResponsiveImage
-            src={preview.src}
-            alt={preview.alt}
-            width={preview.width ?? 1320}
-            height={preview.height ?? 2868}
-            widths={[660, 990]}
-            sizes="(max-width: 680px) 80vw, (min-width: 900px) 360px, 44vw"
-            loading="lazy"
-          />
-        </div>
-      )
-    }
   </a>
-  <div class="app-card__actions">
-    <StoreLinks app={app} />
-    <a class="button subtle" href={app.supportUrl} aria-label={`${app.name} 지원 페이지`}>지원</a>
-    <a class="button subtle" href={app.privacyUrl} aria-label={`${app.name} 개인정보처리방침`}>개인정보</a>
+  <div class="links">
+    {app.status === 'published' && <StoreLinks app={app} />}
+    <a href={app.supportUrl} aria-label={`${app.name} 지원 페이지`}>지원</a>
+    <a href={app.privacyUrl} aria-label={`${app.name} 개인정보처리방침`}>개인정보</a>
   </div>
 </article>
 
 <style>
-  .app-card {
-    --app-tint: var(--color-surface-muted);
-
-    background: var(--color-surface);
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-panel);
-    display: grid;
-    gap: var(--space-6);
-    grid-template-rows: 1fr auto;
-    min-width: 0;
-    padding: var(--space-6);
-  }
-
-  .app-card--wide {
-    grid-column: 1 / -1;
-  }
-
-  .app-card[data-app='picmory'] {
-    --app-tint: var(--color-product-picmory);
-  }
-
-  .app-card[data-app='not-todo'] {
-    --app-tint: var(--color-product-not-todo);
-  }
-
-  .app-card[data-app='walk-bingo'] {
-    --app-tint: var(--color-product-walk-bingo);
-  }
-
-  .app-card[data-app='frep'] {
-    --app-tint: var(--color-product-frep);
-  }
-
-  .app-card__main {
-    color: inherit;
-    display: grid;
-    gap: var(--space-6);
-    text-decoration: none;
-  }
-
-  .app-card__copy {
-    align-content: start;
-    display: grid;
-    gap: var(--space-5);
-    min-width: 0;
-  }
-
-  .app-card__identity {
-    align-items: center;
-    display: grid;
-    gap: var(--space-4);
-    grid-template-columns: auto minmax(0, 1fr);
-  }
-
-  :global(.app-card__icon) {
-    border-radius: var(--radius-artifact);
-    box-shadow: var(--shadow-elevated);
-    height: var(--size-icon-lg);
-    overflow: hidden;
-    width: var(--size-icon-lg);
-  }
-
-  .app-card h3 {
-    font-size: var(--text-h3);
-    margin-top: var(--space-3);
-    transition: color var(--motion-fast);
-  }
-
-  .app-card p {
-    color: var(--color-ink-muted);
-    font-size: var(--text-body);
-    margin: 0;
-    text-wrap: pretty;
-  }
-
-  .app-card__detail {
-    align-items: center;
-    color: var(--color-brand-strong);
-    display: inline-flex;
-    font-size: var(--text-body-sm);
-    font-weight: 750;
-    gap: var(--space-2);
-    width: fit-content;
-  }
-
-  .app-card__detail svg {
-    height: var(--space-5);
-    transition: transform var(--motion-standard);
-    width: var(--space-5);
-  }
-
-  .app-card__media {
-    align-items: end;
-    aspect-ratio: 16 / 10;
-    background: var(--app-tint);
-    border-radius: var(--radius-artifact);
+  article {
+    position: relative;
+    isolation: isolate;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: var(--inset) var(--inset) calc(var(--inset) - 10px);
+    color: white;
+    background: #191919;
+    border-radius: 6px;
     overflow: hidden;
-    padding: var(--space-4) var(--space-6) 0;
+    --inset: clamp(20px, 2.2vw, 32px);
   }
 
-  .app-card__media :global(picture) {
-    aspect-ratio: var(--screenshot-ratio, 1320 / 2868);
-    border-radius: var(--radius-control) var(--radius-control) 0 0;
-    box-shadow: var(--shadow-elevated);
-    height: 100%;
-    max-width: none;
-    overflow: hidden;
-    transform: translateY(var(--space-2));
-    transition: transform var(--motion-standard);
-    width: auto;
+  @media (min-width: 701px) {
+    article:nth-child(2), article:nth-child(3) { grid-row: span 2; }
+    article:last-child:nth-child(odd) { grid-column: 1 / -1; }
   }
 
-  .app-card__media :global(picture > img) {
-    height: 100%;
-    object-fit: cover;
+  .cover::after, .photo, .cover::before {
+    position: absolute;
+    inset: 0;
     width: 100%;
+    height: 100%;
   }
 
-  .app-card__main:is(:hover, :focus-visible) h3 {
-    color: var(--color-brand);
+  .cover::after { content: ""; }
+  .photo { z-index: -2; object-fit: cover; transition: transform .7s ease; }
+  .cover::before {
+    content: '';
+    z-index: -1;
+    background: linear-gradient(160deg, #0009, transparent 36%), linear-gradient(transparent 32%, #000d);
   }
 
-  .app-card__main:is(:hover, :focus-visible) .app-card__media :global(picture) {
-    transform: translateY(var(--space-1));
+  .number { position: absolute; left: var(--inset); top: var(--inset); font-weight: 500; }
+  small { font-size: 14px; font-weight: 450; margin-left: 14px; }
+  .cover :global(.icon) {
+    position: absolute;
+    top: 43%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: clamp(64px, 7vw, 96px);
+    border-radius: 23%;
+    overflow: hidden;
+    box-shadow: 0 6px 24px #0002;
   }
 
-  .app-card__main:is(:hover, :focus-visible) .app-card__detail svg {
-    transform: translateX(var(--space-1));
-  }
-
-  .app-card__actions {
-    align-items: center;
+  .caption { transform: translateY(36px); transition: transform .3s; }
+  h3 { font-size: clamp(23px, 2.1vw, 32px); font-weight: 600; }
+  p { margin-top: 4px; font-size: 15px; }
+  .links {
     display: flex;
+    align-items: center;
     flex-wrap: wrap;
-    gap: var(--space-3);
-    padding-top: var(--space-1);
+    gap: 0 16px;
+    position: relative;
+    margin-top: 6px;
+    font-size: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .24s;
   }
 
-  @media (min-width: 56.25rem) {
-    .app-card--wide .app-card__main {
-      align-items: stretch;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
-    }
-
-    .app-card--wide .app-card__media {
-      aspect-ratio: auto;
-      min-height: 100%;
-    }
+  .links a, .links :global(.button) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    color: white;
+    background: none;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font-size: inherit;
   }
 
-  @media (max-width: 42.5rem) {
-    .app-card {
-      grid-column: 1;
-      padding: var(--space-5);
-    }
+  .links :global(.button)::after { display: none; }
+  .cover:focus-visible { outline: none; }
+  .cover:focus-visible::after { outline: 2px solid white; outline-offset: -5px; }
+  article:is(:hover, :focus-within) .photo { transform: scale(1.045); }
+  article:is(:hover, :focus-within) .links { opacity: 1; pointer-events: auto; }
+  article:is(:hover, :focus-within) .caption { transform: translateY(0); }
 
-    .app-card__actions,
-    .app-card__actions :global(.store-links) {
-      align-items: stretch;
-      flex-direction: column;
-      width: 100%;
-    }
+  @media (hover: none), (max-width: 900px) {
+    .caption { transform: translateY(0); }
+    .links { opacity: 1; pointer-events: auto; }
+    .cover :global(.icon) { top: 37%; }
 
-    .app-card__actions :global(.button) {
-      width: 100%;
-    }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .app-card__media :global(picture),
-    .app-card__detail svg {
-      transition: none;
-    }
+  @media (max-width: 370px) {
+    .cover :global(.icon) { top: 30%; }
+  }
 
-    .app-card__main:is(:hover, :focus-visible) .app-card__media :global(picture) {
-      transform: translateY(var(--space-2));
-    }
-
-    .app-card__main:is(:hover, :focus-visible) .app-card__detail svg {
-      transform: none;
-    }
+  @media (max-width: 700px) {
+    article { min-height: max(395px, 86vw); }
   }
 </style>

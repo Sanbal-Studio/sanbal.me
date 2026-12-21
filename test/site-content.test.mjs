@@ -10,7 +10,7 @@ const readJson = (path) =>
 
 const exists = (path) => existsSync(new URL(path, root));
 
-describe('Sanbal Studio site content contract', () => {
+describe('sanbal.me site content contract', () => {
   const loadContent = () => readJson('src/data/apps.json');
 
   it('keeps the configured portfolio apps', () => {
@@ -23,6 +23,7 @@ describe('Sanbal Studio site content contract', () => {
   it('provides studio contact links for the home and contact pages', () => {
     const content = loadContent();
 
+    assert.equal(content.studio.name, 'sanbal.me');
     assert.equal(content.studio.email, 'sanbal-studio@ksanbal.trade');
     assert.match(content.studio.links.threads, /^https:\/\/www\.threads\.com\//);
     assert.match(content.studio.links.x, /^https:\/\/x\.com\//);
@@ -60,6 +61,7 @@ describe('Sanbal Studio site content contract', () => {
     for (const app of content.apps) {
       assert.match(app.slug, /^[a-z0-9-]+$/);
       assert.ok(app.name);
+      assert.ok(exists(`public/assets/apps/${app.slug}/cover.webp`), `${app.slug} cover exists`);
       assert.match(app.status, /^(published|comingSoon)$/);
       assert.ok(app.tagline);
       assert.ok(app.summary);

@@ -18,20 +18,20 @@ const headingId = `${app.slug}-screenshots-title`;
         <h2 id={headingId}>{app.name} 화면</h2>
       </div>
       <div
-        class:list={['screenshot-grid', { 'screenshot-grid--single': app.screenshots.length === 1 }]}
+        class="screenshot-grid"
         role="region"
         aria-label={`${app.name} 앱 화면 목록`}
         tabindex="0"
       >
         {app.screenshots.map((screenshot) => (
-          <figure style={`--screenshot-ratio: ${screenshot.width ?? 1320} / ${screenshot.height ?? 2868}`}>
+          <figure>
             <ResponsiveImage
               src={screenshot.src}
               alt={screenshot.alt}
               width={screenshot.width ?? 1320}
               height={screenshot.height ?? 2868}
               widths={[660, 990]}
-              sizes="(max-width: 680px) 82vw, (max-width: 900px) 50vw, 33vw"
+              sizes="(max-width: 460px) 80vw, 330px"
               loading="lazy"
             />
           </figure>
@@ -42,98 +42,17 @@ const headingId = `${app.slug}-screenshots-title`;
 }
 
 <style>
-  .screenshot-section {
-    min-width: 0;
-  }
-
-  .section-heading {
-    margin-bottom: var(--space-8);
-  }
-
+  .section-heading { margin-bottom: 28px; }
   .screenshot-grid {
     display: grid;
-    gap: var(--space-6);
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    outline: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(80%, 330px);
+    justify-content: safe center;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 20px;
   }
-
-  .screenshot-grid--single {
-    grid-template-columns: minmax(0, 22rem);
-  }
-
-  figure {
-    background: var(--color-surface);
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-artifact);
-    margin: 0;
-    overflow: hidden;
-    padding: var(--space-3);
-    scroll-snap-align: start;
-    transition:
-      box-shadow var(--motion-standard),
-      transform var(--motion-standard);
-  }
-
-  figure :global(picture) {
-    aspect-ratio: var(--screenshot-ratio, 1320 / 2868);
-    border-radius: var(--radius-panel);
-    overflow: hidden;
-  }
-
-  figure :global(picture > img) {
-    height: 100%;
-    object-fit: cover;
-    width: 100%;
-  }
-
-  .screenshot-grid:focus-visible {
-    outline: var(--space-1) solid var(--color-focus);
-    outline-offset: var(--space-2);
-  }
-
-  @media (hover: hover) {
-    figure:hover {
-      box-shadow: var(--shadow-subtle);
-      transform: translateY(calc(-1 * var(--space-1)));
-    }
-  }
-
-  @media (max-width: 56.25rem) {
-    .screenshot-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .screenshot-grid--single {
-      grid-template-columns: minmax(0, 22rem);
-    }
-  }
-
-  @media (max-width: 42.5rem) {
-    .screenshot-grid {
-      grid-auto-columns: 82%;
-      grid-auto-flow: column;
-      grid-template-columns: none;
-      overflow-x: auto;
-      overscroll-behavior-inline: contain;
-      padding: var(--space-2) var(--space-2) var(--space-5);
-      scroll-padding-inline: var(--space-2);
-      scroll-snap-type: inline mandatory;
-      scrollbar-color: var(--color-line-strong) transparent;
-      scrollbar-width: thin;
-    }
-
-    .screenshot-grid--single {
-      grid-template-columns: none;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    figure {
-      transition: none;
-    }
-
-    figure:hover {
-      transform: none;
-    }
-  }
+  figure { scroll-snap-align: center; }
+  figure :global(img) { border-radius: 12px; }
 </style>
