@@ -1,4 +1,4 @@
-Sanbal Studio (“the operator”) publishes this policy under Article 30 of Korea’s Personal Information Protection Act to protect personal information and handle complaints promptly. It covers Seureuk on iPhone, including widgets and Shortcuts actions.
+Sanbal Studio (“the operator”) publishes this policy under Article 30 of Korea’s Personal Information Protection Act to protect personal information and handle complaints promptly. It covers Seureuk on iPhone, including Shortcuts actions.
 
 ## At a glance
 
@@ -7,10 +7,11 @@ Sanbal Studio (“the operator”) publishes this policy under Article 30 of Kor
 - We process inquiries, usage statistics, crash, error and performance reports and installation and device identifiers through the services in Article 2.
 - There are no ads, payments or IDFA use. We do not collect GPS location. An IP address may provide an approximate country or region.
 - “Send usage statistics” is on by default. You may turn it off at any time to stop new reports. Reports already passed to the SDK may still be sent later and some management communications may continue. See Article 14.
+- Pro launch emails are optional. You can use the app without signing up. To cancel, email [contact@sanbal.me](mailto:contact@sanbal.me).
 
 ## Article 1. Purposes
 
-We limit processing to responding to inquiries and complaints, contacting you to confirm facts and communicate outcomes, analyzing feature use and navigation to improve the app, and diagnosing crashes, errors and the time needed to save or retrieve entries to improve stability and speed.
+We limit processing to responding to inquiries and complaints, contacting you to confirm facts and communicate outcomes, analyzing feature use and navigation to improve the app, and diagnosing crashes, errors and the time needed to save or retrieve entries to improve stability and speed. If you request Seureuk Pro updates, we manage consent, prevent duplicate signups and use your address only for early signup and launch emails.
 
 We take necessary steps such as separate consent under Article 18 of the Act if purposes change. We do not use statistics or diagnostics for advertising or personalization. Article 15 describes Google Analytics sharing.
 
@@ -20,6 +21,7 @@ We take necessary steps such as separate consent under Article 18 of the Act if 
 
 | Service | Information and collection |
 | --- | --- |
+| Optional Seureuk Pro updates | When you enter an email address and tap “Notify me when Pro launches”, the app sends your address, app version and language, and notice version. The server records the signup and consent time, consent method and expiry date. |
 | Notion | You enter a required category and message and optionally a reply email and screenshots on the [contact form](https://devksanbal.notion.site/4061406092e9827c83b88156db161a7b?pvs=105) opened from the app. |
 | Email | Messages to contact@sanbal.me include your address, subject, text and any app, device and iOS versions or attachments you provide. |
 | Google Analytics for Firebase | With statistics enabled, the app and Google SDK collect app instance ID, IDFV, device model, iOS and app versions, language, approximate country, region and city inferred from IP, screen views and activity. |
@@ -30,6 +32,10 @@ We take necessary steps such as separate consent under Article 18 of the Act if 
 Support processing relies on Article 15(1)(4) of the Act for entering into or performing a contract at your request. Usage statistics and improvement rely on Article 15(1)(6) only within a reasonable scope closely related to a legitimate interest clearly outweighing the data subject’s rights.
 
 App instance and installation IDs distinguish installations. Apple assigns an IDFV per device to apps from the same vendor. Identifiers vary by device and SDK settings. Analytics, Crashlytics and Performance may use the same installation ID. Reports without names or contact details may still be linked to a device or installation.
+
+We process Pro signup data with your consent under Article 15(1)(1). Signing up again with the same address does not extend the original expiry date. The request does not include your financial records. We exclude your signup email address from analytics and diagnostic reports.
+
+To show your signup status, the app saves your email address and expiry date on your iPhone, excludes this copy from backups and deletes it when the app next checks the status after expiry. Even after cancellation on the server, the device may show the signup until then.
 
 App-generated activity records contain only feature names and predefined choices. We do not directly include amounts, payee or source text or its length, exact entry dates, iCloud record IDs, device names, Apple IDs or iCloud account details in analytics or diagnostics. We add only defined error types and numeric codes, without detailed messages or financial content. See the [appendix](#appendix).
 
@@ -63,10 +69,13 @@ Opening Settings loads the [app list](https://sanbal.me/api/apps.json) and icons
 
 The app has no registration and does not ask your age. We do not knowingly collect information about children under 14. If we learn that we received it through support, we obtain a legal representative’s consent or promptly destroy it under Article 22-2 of the Act.
 
+Children under 14 cannot sign up for Pro updates. If we learn that a signup came from a child under 14, we immediately delete the signup data.
+
 ## Article 4. Retention
 
 | Information | Period |
 | --- | --- |
+| Pro signup data | We delete the signup and consent record promptly after the launch email and within 12 months of initial collection. We remove you from the list immediately if you withdraw consent. See Article 10 for recovery copies and delivery logs. |
 | Notion and email inquiries | Up to one year after resolution. We destroy responses, attachments and related email at the deadline unless statutory retention applies. |
 | Google Analytics events | Two months. Expired data enters Google’s monthly deletion process. |
 | Google Analytics user data | 14 months. New activity restarts retention for that user ID only at user level. |
@@ -90,6 +99,8 @@ We promptly destroy data when its period ends or purpose is fulfilled. We irreve
 3. To remove iCloud data, open iPhone Settings, your name, iCloud, Manage Storage, then Seureuk.
 4. Apple’s backup policies govern copies in iPhone or iCloud backups.
 
+To cancel Pro emails, use the unsubscribe link in an email or tell us the signup address at [contact@sanbal.me](mailto:contact@sanbal.me). Deleting the app or disabling usage statistics does not cancel your signup.
+
 ## Article 7. Third-party disclosure
 
 We do not sell personal information or provide it to advertisers. Articles 9, 10 and 15 describe processing by providers. Outside this scope we meet applicable requirements including consent under Articles 17 and 18 of the Act.
@@ -101,6 +112,8 @@ We currently make no additional use or disclosure under Articles 15(3) or 17(4) 
 ## Article 9. Processors
 
 Google LLC handles Firebase Analytics, Crashlytics, Performance Monitoring and necessary installation and service management. Notion Labs, Inc. provides the form and stores submissions, optional email addresses and attachments. Google LLC handles Gmail receipt, storage and replies including attachments. The operator receives the inquiry. Your outgoing email provider’s terms and privacy policy apply separately.
+
+Cloudflare, Inc. receives and stores Pro signups through Workers and D1. Plus Five Five, Inc. (Resend) handles delivery when we send early signup and launch emails.
 
 We disclose provider or duty changes here. Article 26 governs purpose limitations, safeguards and processor oversight. See [Google Privacy](https://policies.google.com/privacy?hl=en), [Firebase Privacy](https://firebase.google.com/support/privacy) and [Notion Privacy](https://www.notion.com/help/privacy).
 
@@ -115,6 +128,15 @@ Article 28-8 applies to processing and storage outside Korea.
 See [Google data centers](https://datacenters.google/locations/), [Firebase processing locations](https://firebase.google.com/support/privacy#data_storage_and_processing_locations), [Notion residency](https://www.notion.com/help/data-residency) and [subprocessors](https://trust.notion.com/subprocessors). These lists describe potential regions, not the server handling a particular report.
 
 Contact Article 18’s officer to request that transfers stop. We check the processing and report our response under applicable law. The statistics setting does not control support forms, email or optional iCloud sync.
+
+### Optional Seureuk Pro updates
+
+If you consent to collection, use and international transfer on the signup screen, we use encrypted connections for these transfers.
+
+- **Cloudflare, Inc. (dpo@cloudflare.com)** processes and stores the signup data listed in Article 2 when you submit the form. Our D1 database currently runs in Asia-Pacific. Processing may also take place in the US and [other countries where Cloudflare operates](https://www.cloudflare.com/network/). Article 4 covers the active list. [D1 recovery copies](https://developers.cloudflare.com/d1/reference/time-travel/) may remain for up to 7 or 30 days after deletion, depending on the plan.
+- **Plus Five Five, Inc. (Resend, privacy@resend.com)** receives your address and message content in the US only when we send an email. Signing up does not send your address to Resend. Under [Resend’s retention policy](https://resend.com/security/gdpr), sent emails and delivery logs are kept for 30 days and backups for 7 days.
+
+You can decline international transfers by skipping signup or withdraw consent as described in Article 6 to stop future transfers and emails. You can still use all app features.
 
 ## Article 11. Safeguards
 
@@ -136,7 +158,7 @@ The app includes Google Analytics for Firebase, Crashlytics, Performance Monitor
 
 **Reports already handed to Google SDKs may still be sent later.** Disabling does not cancel all work underway or all installation and configuration management traffic. Local crash records and existing server data are not all erased immediately. Article 4 applies.
 
-This choice covers statistics and crash, error and performance diagnostics together. Entries, budgets, widgets, Shortcuts and iCloud sync remain available.
+This choice covers statistics and crash, error and performance diagnostics together. Entries, budgets, Shortcuts and iCloud sync remain available.
 
 ## Article 15. Third-party activity information
 
@@ -185,9 +207,9 @@ No registration or login is required. iCloud sync is off by default. Financial f
 
 ## Article 24. Changes
 
-We published this correction on November 18, 2026 to the [policy effective November 14, 2026](https://github.com/Sanbal-Studio/sanbal.me/blob/a55b070245fcdefbeaf024fb2667481507e05a82/src/content/apps/seureuk/privacy.mdx). We announce changes on the policy page in Settings before they take effect.
+On December 22, 2026, we updated the [previous policy](https://github.com/Sanbal-Studio/sanbal.me/blob/c44ac8587c505307397a2529e6365d47d6eac473/src/content/apps/seureuk/privacy.en.mdx) to explain optional Pro signup data, its purposes, international transfers, retention and withdrawal. These provisions apply only if you sign up in a version that offers this feature.
 
-The correction covers diagnostics, identifiers, IP-derived location and the Notion form, distinguishes two-month event retention from renewable 14-month user retention and aggregate data, specifies the 90-, 30- and 60-day diagnostic periods, clarifies opt-out limits and Google sharing, Notion and Gmail, and removes draft restoration from the event list.
+We announce changes on the policy page in Settings before they take effect and explain material differences.
 
 ## Appendix
 
@@ -201,21 +223,22 @@ First launch after installation, session start, screen type, app instance ID, ID
 
 ### App events and values
 
+Depending on the app version, reports may include whether you set up entry from the Home Screen and whether you opened the app that way.
+
 | Event | Values |
 | --- | --- |
 | First budget step | Saved or skipped |
 | First iCloud step | On or off, success |
 | First home after setup | Budget set, iCloud enabled |
-| First and later saves | Expense or income, home, widget or Shortcut, whether payee supplied, entry age (today, one day, 2–7 days, 8–31 days or older), Shortcut delay (same day, one day, two or more days) |
+| First and later saves | Expense or income, entry method (such as Home or Shortcuts), whether payee supplied, entry age (today, one day, 2–7 days, 8–31 days or older), Shortcut delay (same day, one day, two or more days) |
 | Edit | Expense or income, whether date changed |
 | Delete or undo | Expense or income |
 | Budget saved in Settings | Whether no budget existed before |
 | iCloud change | On or off, success, numeric system error code and type on failure |
 | Currency change | Previous and new currency (KRW, USD, JPY or EUR) |
-| Widget launch | Open |
 | Policy or support page | Page opened |
 | History month change | Previous or next month |
 
 ### User properties
 
-Budget set, iCloud enabled and widget installed (yes or no), and currency (KRW, USD, JPY or EUR).
+Budget set and iCloud enabled (yes or no), and currency (KRW, USD, JPY or EUR).

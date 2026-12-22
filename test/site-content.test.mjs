@@ -143,6 +143,16 @@ describe('sanbal.me site content contract', () => {
     assert.ok(!privacy.includes('<!--'));
     const unresolved = privacy.match(/\[(?:N개월\/N년|사업자명|전화번호|YYYY-MM-DD)\]/g) ?? [];
     assert.deepEqual(unresolved, [], 'Seureuk publication values must be confirmed');
+    const english = readFileSync(new URL('src/content/apps/seureuk/privacy.en.mdx', root), 'utf8');
+    assert.match(privacy, /스륵 Pro 출시 알림.*이메일 주소.*앱 버전과 언어.*고지 문구 버전.*만료일/);
+    assert.match(english, /Seureuk Pro updates.*email address.*app version and language.*notice version.*expiry date/);
+    assert.match(privacy, /12개월.*철회/);
+    assert.match(english, /12 months.*withdraw consent/);
+    for (const policy of [privacy, english]) {
+      for (const value of ['dpo@cloudflare.com', 'privacy@resend.com', 'mailto:' + content.studio.email]) {
+        assert.ok(policy.includes(value), value);
+      }
+    }
   });
 
   it('defines complete metadata and content files for every app', () => {
