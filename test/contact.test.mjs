@@ -32,7 +32,7 @@ function fixture(t) {
   const data = new FormData();
   for (const [name, value] of Object.entries({
     id: crypto.randomUUID(), message: '문의 내용', app: 'seureuk', category: 'help',
-    consent: 'yes', transfer: 'yes', notice, 'cf-turnstile-response': 'test',
+    consent: 'submit', transfer: 'confirm', notice, 'cf-turnstile-response': 'test',
     platform: 'ios', version: '1.0.2', build: '8',
   })) data.set(name, value);
   async function submit(origin = 'https://sanbal.me') {
@@ -68,6 +68,17 @@ test('rejects invalid origins, consent, content, screenshot types and verificati
   assert.equal(files.size + mails.length, 0);
 });
 
+test('requires both actions for the same notice and preserves the version of open forms', async t => {
+  const { db, data, submit } = fixture(t);
+  data.set('transfer', 'yes');
+  assert.equal(await submit(), 400);
+  data.set('consent', 'yes');
+  assert.equal(await submit(), 400);
+  data.set('notice', 'contact-2026-12-22');
+  assert.equal(await submit(), 201);
+  assert.equal(db.prepare('SELECT notice FROM inquiries').get().notice, 'contact-2026-12-22');
+});
+
 test('saves once, uses private attachment keys, and sends only to support', async t => {
   const { db, files, mails, data, submit } = fixture(t);
   data.set('screenshot', new File([new Uint8Array([255,216,255,217])], 'private.jpg', { type: 'image/jpeg' }));
@@ -76,6 +87,7 @@ test('saves once, uses private attachment keys, and sends only to support', asyn
   assert.equal(await submit(), 200);
   const rows = db.prepare('SELECT * FROM inquiries').all();
   assert.equal(rows.length, 1);
+  assert.equal(rows[0].notice, notice);
   assert.equal(rows[0].device, 'iOS 1.0.2 (8)');
   assert.ok(rows[0].notified_at);
   assert.equal(files.size, 1);

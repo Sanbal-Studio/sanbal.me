@@ -6,7 +6,7 @@ export const categories = {
   privacy: ['개인정보 및 데이터 삭제', 'Privacy and data deletion'],
   other: ['기타 문의', 'Other'],
 };
-export const notice = 'contact-2026-12-22';
+export const notice = 'contact-2026-12-22-buttons';
 export const maxBytes = 2 * 1024 * 1024;
 
 export function deviceInfo(params) {

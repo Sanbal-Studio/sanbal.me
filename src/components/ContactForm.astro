@@ -25,10 +25,12 @@ const sitekey = import.meta.env.DEV ? '1x00000000000000000000AA' : '0x4AAAAAAG7i
         </span>
       </label>
       <label>{en ? 'Topic' : '문의 유형'}
-        <select name="category" required>
-          <option value="" disabled selected>{en ? 'Choose a topic' : '유형 선택'}</option>
-          {Object.entries(categories).map(([key, labels]) => <option value={key}>{labels[en ? 1 : 0]}</option>)}
-        </select>
+        <span class="picker">
+          <select name="category" required>
+            <option value="" disabled selected>{en ? 'Choose a topic' : '유형 선택'}</option>
+            {Object.entries(categories).map(([key, labels]) => <option value={key}>{labels[en ? 1 : 0]}</option>)}
+          </select>
+        </span>
       </label>
     </div>
     <label id="device" class="check" hidden><input type="checkbox" checked />
@@ -47,20 +49,32 @@ const sitekey = import.meta.env.DEV ? '1x00000000000000000000AA' : '0x4AAAAAAG7i
     <label>{en ? 'Reply email (optional)' : '답변 받을 이메일 (선택)'}
       <input type="email" name="email" autocomplete="email" maxlength="254" placeholder={en ? 'Leave blank if you don’t need a reply' : '답변이 필요할 때만 입력해 주세요.'}/>
     </label>
-    <details>
-      <summary>{en ? 'How we use and transfer your data' : '개인정보 수집·이용 및 국외 이전 안내'}</summary>
-      <ContactPrivacy en={en} />
-    </details>
     <input type="hidden" name="notice" value={notice} />
-    <div>
-      <label class="check"><input required name="consent" type="checkbox" value="yes" />{en ? 'I agree to the collection and use of my information.' : '개인정보 수집·이용에 동의합니다.'}</label>
-      <label class="check"><input required name="transfer" type="checkbox" value="yes" />{en ? 'I agree to the international transfers described above.' : '개인정보 국외 이전에 동의합니다.'}</label>
-    </div>
     <div class="cf-turnstile" data-sitekey={sitekey} data-action="contact" data-appearance="interaction-only" data-size="flexible" data-language={en ? 'en' : 'ko'}></div>
     <p id="contact-error" role="alert" tabindex="-1" hidden></p>
-    <button class="button primary" type="submit" disabled>{en ? 'Send message' : '문의 보내기'}</button>
+    <details>
+      <summary id="consent-notice">{en
+        ? 'By pressing “Send message”, you agree to the collection and use of your personal information.'
+        : '‘문의 보내기’를 누르면 개인정보 수집·이용에 동의합니다.'}</summary>
+      <ContactPrivacy en={en} />
+    </details>
+    <button class="button primary" type="submit" name="consent" value="submit" aria-describedby="consent-notice" aria-haspopup="dialog" disabled>{en ? 'Send message' : '문의 보내기'}</button>
     <noscript>{en ? 'Enable JavaScript or email us.' : '자바스크립트를 켜거나 이메일로 문의해 주세요.'}</noscript>
   </form>
+  <dialog id="transfer" aria-labelledby="transfer-title">
+    <h2 id="transfer-title" tabindex="-1" autofocus>{en ? 'International data transfer' : '개인정보 국외 이전 동의'}</h2>
+    <p>{en
+      ? 'Cloudflare, Resend and Google process your inquiry in the US and other countries. Cancel to keep editing without sending.'
+      : '문의 접수와 답변을 위해 Cloudflare, Resend, Google이 미국 등에서 문의 정보를 처리합니다. 취소하면 작성 화면으로 돌아갑니다.'}</p>
+    <details>
+      <summary>{en ? 'Recipients, countries, data and retention' : '이전받는 곳·국가·항목·보관 기간 보기'}</summary>
+      <ContactPrivacy en={en} />
+    </details>
+    <div class="actions">
+      <button class="button" type="button" id="cancel">{en ? 'Cancel' : '취소'}</button>
+      <button class="button primary" type="button" id="confirm" value="confirm">{en ? 'Agree and send' : '국외 이전에 동의하고 보내기'}</button>
+    </div>
+  </dialog>
   <div id="sent" tabindex="-1" role="status" hidden>
     <h2>{en ? 'Message received' : '문의를 접수했어요.'}</h2>
     <p>{en ? 'Keep this reference number.' : '다시 문의하실 때 이 접수 번호를 알려 주세요.'}</p>
@@ -87,9 +101,13 @@ const sitekey = import.meta.env.DEV ? '1x00000000000000000000AA' : '0x4AAAAAAG7i
   const originalHint = hint.textContent;
   const remove = form.querySelector<HTMLButtonElement>('#remove')!;
   const send = form.querySelector<HTMLButtonElement>('[type=submit]')!;
+  const transfer = document.querySelector<HTMLDialogElement>('#transfer')!;
+  const confirm = transfer.querySelector<HTMLButtonElement>('#confirm')!;
+  transfer.querySelector<HTMLButtonElement>('#cancel')!.onclick = () => transfer.close();
   const error = form.querySelector<HTMLElement>('#contact-error')!;
   const sent = document.querySelector<HTMLElement>('#sent')!;
   const label = send.textContent;
+  const verificationHint = en ? 'Wait for verification or reload the page.' : '자동 접속 확인이 끝날 때까지 기다리거나 새로고침해 주세요.';
   const id = crypto.randomUUID();
   const tech = ['platform', 'version', 'build'].filter(key => {
     const value = params.get(key);
@@ -142,7 +160,7 @@ const sitekey = import.meta.env.DEV ? '1x00000000000000000000AA' : '0x4AAAAAAG7i
     return jpg;
   }
   send.disabled = false;
-  form.onsubmit = async e => {
+  form.onsubmit = e => {
     e.preventDefault();
     if (send.disabled) return;
     if (!message.value.trim()) {
@@ -150,7 +168,20 @@ const sitekey = import.meta.env.DEV ? '1x00000000000000000000AA' : '0x4AAAAAAG7i
       message.reportValidity();
       return;
     }
-    const data = new FormData(form);
+    if (!form.querySelector<HTMLInputElement>('[name=cf-turnstile-response]')?.value) {
+      error.textContent = verificationHint;
+      error.hidden = false;
+      error.focus();
+      return;
+    }
+    error.hidden = true;
+    transfer.showModal();
+  };
+  confirm.onclick = async () => {
+    if (!transfer.open || send.disabled) return;
+    transfer.close();
+    const data = new FormData(form, send);
+    data.set('transfer', confirm.value);
     const file = fileInput.files?.[0];
     data.set('id', id);
     if (!device.hidden && include.checked) for (const key of tech) {
@@ -159,7 +190,7 @@ const sitekey = import.meta.env.DEV ? '1x00000000000000000000AA' : '0x4AAAAAAG7i
     error.hidden = true;
     send.disabled = true;
     send.textContent = en ? 'Sending…' : '보내는 중…';
-    let failure = en ? 'Wait for verification or reload the page.' : '자동 접속 확인이 끝날 때까지 기다리거나 새로고침해 주세요.';
+    let failure = verificationHint;
     try {
       if (!data.get('cf-turnstile-response')) throw new Error();
       if (file) {
@@ -198,14 +229,32 @@ const sitekey = import.meta.env.DEV ? '1x00000000000000000000AA' : '0x4AAAAAAG7i
   label, summary { font-weight:550; }
   .pair { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
   select, textarea, [type=email] { background:var(--surface); color:var(--ink); font:inherit; font-weight:400; font-size:16px; border-radius:14px; padding:14px 16px; border:1px solid var(--rule); width:100%; min-width:0; }
-  select { height:54px; cursor:pointer; }
+  select { appearance:none; height:54px; padding-right:44px; cursor:pointer; }
   textarea { resize:vertical; min-height:136px; }
   ::placeholder, small { color:var(--muted); }
-  .picker { position:relative; }
+  .picker { position:relative; min-width:0; }
+  .picker::after {
+    content:''; position:absolute; right:20px; top:calc(50% - 6px);
+    width:9px; height:9px; border:solid var(--ink); border-width:0 2px 2px 0;
+    transform:rotate(45deg); pointer-events:none;
+  }
   #app-icon { position:absolute; top:14px; left:14px; border-radius:6px; pointer-events:none; }
   #app-icon:not([hidden]) + select { padding-left:48px; }
   .check, .attach { display:flex; align-items:center; min-height:44px; gap:10px; cursor:pointer; font-weight:400; }
-  [type=checkbox] { width:20px; height:20px; margin:0; accent-color:var(--ink); flex:none; }
+  #device input {
+    appearance:none; flex:none; display:grid; place-items:center;
+    width:20px; height:20px; padding:0; margin:0; border:1.5px solid var(--muted);
+    border-radius:5px; cursor:pointer;
+  }
+  #device input:checked { border-color:var(--ink); background:var(--ink); }
+  #device input:checked::before {
+    content:''; width:12px; height:10px; background:var(--paper);
+    clip-path:polygon(0 48%, 14% 31%, 39% 61%, 86% 3%, 100% 20%, 39% 96%);
+  }
+  @media (forced-colors: active) {
+    #device input, select { appearance:auto; }
+    #device input:checked::before, .picker::after { content:none; }
+  }
   #device { margin-block:-18px -12px; color:var(--muted); font-size:15px; }
   .attach { position:relative; border:1px solid var(--rule); padding:8px 16px; border-radius:28px; display:inline-flex; }
   .attach:focus-within { outline:2px solid; }
@@ -213,9 +262,16 @@ const sitekey = import.meta.env.DEV ? '1x00000000000000000000AA' : '0x4AAAAAAG7i
   [type=file] { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
   #remove { margin-left:16px; min-height:44px; }
   small { display:block; margin-top:8px; font-size:14px; overflow-wrap:anywhere; }
-  details { border-top:1px solid var(--rule); padding-top:20px; margin-bottom:-12px; }
-  summary { cursor:pointer; padding-block:6px; }
+  form details { margin-bottom:-14px; }
+  summary { cursor:pointer; padding-block:10px; color:var(--muted); font-size:15px; text-decoration:underline; text-underline-offset:4px; }
+  form summary { text-align:center; text-wrap:balance; list-style:none; }
+  form summary::-webkit-details-marker { display:none; }
   details :global(p) { color:var(--muted); margin-top:14px; font-size:15px; }
+  dialog { width:min(480px, 100% - 32px); max-height:85dvh; padding:clamp(20px,4vw,32px); color:var(--ink); background:var(--paper); border:1px solid var(--rule); border-radius:22px; }
+  dialog::backdrop { background:rgb(0 0 0 / .65); }
+  dialog > p { margin-block:14px 6px; }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+  .actions .button { flex:auto; }
   .cf-turnstile { margin-block:-12px; }
   .primary { justify-content:center; min-height:54px; }
   .primary:disabled { opacity:.55; cursor:wait; }

@@ -39,11 +39,16 @@ async function accept(request, env, ctx) {
   const id = field('id'), app = field('app'), category = field('category');
   const email = field('email'), message = field('message'), token = field('cf-turnstile-response');
   const file = form.get('screenshot');
+  const version = field('notice');
+  // Keep already-open forms valid only when both original boxes were checked.
+  const agreed = version === notice
+    ? field('consent') === 'submit' && field('transfer') === 'confirm'
+    : version === 'contact-2026-12-22' && field('consent') === 'yes' && field('transfer') === 'yes';
   if (form.has('email') && typeof form.get('email') !== 'string') return response(400, {});
   if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(id) ||
       !/^[a-z0-9-]{1,64}$/.test(app) || !Object.hasOwn(categories, category) || !message || message.length > 3000 ||
       email.length > 254 || (email && !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email)) ||
-      field('notice') !== notice || field('consent') !== 'yes' || field('transfer') !== 'yes') return response(400, {});
+      !agreed) return response(400, {});
   if (file) {
     if (!(file instanceof File) || file.type !== 'image/jpeg' || !file.size || file.size > maxBytes) return response(415, {});
     const bytes = new Uint8Array(await file.slice(0, 3).arrayBuffer());
@@ -68,7 +73,7 @@ async function accept(request, env, ctx) {
   if (file) await env.FILES.put(screenshot, await file.arrayBuffer(), { httpMetadata: { contentType: 'image/jpeg', contentDisposition: 'attachment' } });
   const insert = await env.DB.prepare(
     'INSERT INTO inquiries (id,app,category,message,email,device,screenshot,notice) VALUES (?,?,?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING'
-  ).bind(id, app, category, message, email || null, device, screenshot, notice).run();
+  ).bind(id, app, category, message, email || null, device, screenshot, version).run();
   if (!insert.meta.changes) {
     if (screenshot) await env.FILES.delete(screenshot);
     return response(200, { id });
