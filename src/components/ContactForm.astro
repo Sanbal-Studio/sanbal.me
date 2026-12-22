@@ -19,7 +19,7 @@ const sitekey = import.meta.env.DEV ? '1x00000000000000000000AA' : '0x4AAAAAAG7i
           <select name="app" required>
             <option value="" disabled selected>{en ? 'Choose an app' : '앱 선택'}</option>
             {items.map(item => <option value={item.slug} data-icon={item.icon}>{item.name}</option>)}
-            <option value="general">{en ? 'General inquiry' : '스튜디오 일반 문의'}</option>
+            <option value="general">{en ? 'General inquiry' : '일반문의'}</option>
           </select>
         </span>
       </label>
