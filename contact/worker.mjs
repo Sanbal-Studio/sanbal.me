@@ -40,15 +40,15 @@ async function accept(request, env, ctx) {
   const email = field('email'), message = field('message'), token = field('cf-turnstile-response');
   const file = form.get('screenshot');
   const version = field('notice');
-  // Keep already-open forms valid only when both original boxes were checked.
-  const agreed = version === notice
-    ? field('consent') === 'submit' && field('transfer') === 'confirm'
-    : version === 'contact-2026-12-22' && field('consent') === 'yes' && field('transfer') === 'yes';
+  // Older open tabs still submit the consent fields shown in their version.
+  const validNotice = (version === notice && !form.has('consent') && !form.has('transfer')) ||
+    (version === 'contact-2026-12-22-buttons' && field('consent') === 'submit' && field('transfer') === 'confirm') ||
+    (version === 'contact-2026-12-22' && field('consent') === 'yes' && field('transfer') === 'yes');
   if (form.has('email') && typeof form.get('email') !== 'string') return response(400, {});
   if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(id) ||
       !/^[a-z0-9-]{1,64}$/.test(app) || !Object.hasOwn(categories, category) || !message || message.length > 3000 ||
       email.length > 254 || (email && !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email)) ||
-      !agreed) return response(400, {});
+      !validNotice) return response(400, {});
   if (file) {
     if (!(file instanceof File) || file.type !== 'image/jpeg' || !file.size || file.size > maxBytes) return response(415, {});
     const bytes = new Uint8Array(await file.slice(0, 3).arrayBuffer());

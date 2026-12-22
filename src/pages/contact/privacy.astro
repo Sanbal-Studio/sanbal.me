@@ -1,0 +1,15 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ContactPrivacy from '../../components/ContactPrivacy.astro';
+import { locale } from '../../data/apps';
+
+const { en } = locale(Astro.url);
+const title = en ? 'Contact form privacy policy' : '문의 양식 개인정보 처리방침';
+---
+<SiteLayout title={title} description={en ? 'How Sanbal Studio handles support requests.' : 'Sanbal Studio의 문의 처리와 답변을 위한 개인정보 처리 안내입니다.'}>
+  <article class="section narrow prose">
+    <h1>{title}</h1>
+    <p>{en ? 'Effective December 22, 2026' : '2026년 12월 22일 시행'}</p>
+    <ContactPrivacy en={en} />
+  </article>
+</SiteLayout>

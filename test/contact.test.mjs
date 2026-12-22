@@ -32,7 +32,7 @@ function fixture(t) {
   const data = new FormData();
   for (const [name, value] of Object.entries({
     id: crypto.randomUUID(), message: '문의 내용', app: 'seureuk', category: 'help',
-    consent: 'submit', transfer: 'confirm', notice, 'cf-turnstile-response': 'test',
+    notice, 'cf-turnstile-response': 'test',
     platform: 'ios', version: '1.0.2', build: '8',
   })) data.set(name, value);
   async function submit(origin = 'https://sanbal.me') {
@@ -46,10 +46,10 @@ function fixture(t) {
   return { db, data, verify, env, files, mails, mock, submit };
 }
 
-test('rejects invalid origins, consent, content, screenshot types and verification before storage', async t => {
+test('rejects invalid origins, notice, content, screenshot types and verification before storage', async t => {
   const { db, data, verify, files, mails, submit } = fixture(t);
   assert.equal(await submit('https://example.org'), 403);
-  for (const [key, value] of Object.entries({ transfer: '', consent: '', message: ' ', app: 'unknown', category: 'constructor', email: 'a@example.com\ncc:b@example.com', notice: 'expired' })) {
+  for (const [key, value] of Object.entries({ message: ' ', app: 'unknown', category: 'constructor', email: 'a@example.com\ncc:b@example.com', notice: 'expired' })) {
     const saved = data.get(key);
     data.set(key, value);
     assert.equal(await submit(), 400, key);
@@ -68,16 +68,34 @@ test('rejects invalid origins, consent, content, screenshot types and verificati
   assert.equal(files.size + mails.length, 0);
 });
 
-test('requires both actions for the same notice and preserves the version of open forms', async t => {
+test('records the current notice without treating submission as consent', async t => {
   const { db, data, submit } = fixture(t);
-  data.set('transfer', 'yes');
-  assert.equal(await submit(), 400);
-  data.set('consent', 'yes');
-  assert.equal(await submit(), 400);
-  data.set('notice', 'contact-2026-12-22');
+  for (const field of ['consent', 'transfer']) {
+    data.set(field, 'yes');
+    assert.equal(await submit(), 400);
+    data.delete(field);
+  }
   assert.equal(await submit(), 201);
-  assert.equal(db.prepare('SELECT notice FROM inquiries').get().notice, 'contact-2026-12-22');
+  assert.equal(db.prepare('SELECT notice FROM inquiries').get().notice, 'contact-2026-12-22-notice');
 });
+
+for (const [version, consent, transfer] of [
+  ['contact-2026-12-22', 'yes', 'yes'],
+  ['contact-2026-12-22-buttons', 'submit', 'confirm'],
+]) {
+  test(`keeps the validation and notice of an open ${version} form`, async t => {
+    const { db, data, submit } = fixture(t);
+    data.set('notice', version);
+    data.set('consent', consent);
+    assert.equal(await submit(), 400);
+    data.set('transfer', transfer);
+    data.delete('consent');
+    assert.equal(await submit(), 400);
+    data.set('consent', consent);
+    assert.equal(await submit(), 201);
+    assert.equal(db.prepare('SELECT notice FROM inquiries').get().notice, version);
+  });
+}
 
 test('saves once, uses private attachment keys, and sends only to support', async t => {
   const { db, files, mails, data, submit } = fixture(t);

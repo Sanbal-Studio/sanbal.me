@@ -1,7 +1,6 @@
 ---
 import { apps, englishApps, studio } from '../data/apps';
 import { categories, notice } from '../../contact/options.mjs';
-import ContactPrivacy from './ContactPrivacy.astro';
 const { en } = Astro.props;
 const items = (en ? englishApps : apps).filter(app => app.status === 'published');
 const sitekey = import.meta.env.DEV ? '1x00000000000000000000AA' : '0x4AAAAAAG7i4bZvL0D4SZzf';
@@ -52,29 +51,15 @@ const sitekey = import.meta.env.DEV ? '1x00000000000000000000AA' : '0x4AAAAAAG7i
     <input type="hidden" name="notice" value={notice} />
     <div class="cf-turnstile" data-sitekey={sitekey} data-action="contact" data-appearance="interaction-only" data-size="flexible" data-language={en ? 'en' : 'ko'}></div>
     <p id="contact-error" role="alert" tabindex="-1" hidden></p>
-    <details>
-      <summary id="consent-notice">{en
-        ? 'By pressing “Send message”, you agree to the collection and use of your personal information.'
-        : '‘문의 보내기’를 누르면 개인정보 수집·이용에 동의합니다.'}</summary>
-      <ContactPrivacy en={en} />
-    </details>
-    <button class="button primary" type="submit" name="consent" value="submit" aria-describedby="consent-notice" aria-haspopup="dialog" disabled>{en ? 'Send message' : '문의 보내기'}</button>
+    <p id="contact-notice">
+      {en ? 'We use the information you provide to handle and reply to your inquiry.' : '문의 처리와 답변을 위해 입력한 정보를 사용합니다.'}
+      <a href={en ? '/en/contact/privacy/' : '/contact/privacy/?appLang=ko'} target="_blank" rel="noopener noreferrer">
+        {en ? 'View privacy policy' : '개인정보 처리방침 보기'}
+      </a>
+    </p>
+    <button class="button primary" type="submit" aria-describedby="contact-notice" disabled>{en ? 'Send message' : '문의 보내기'}</button>
     <noscript>{en ? 'Enable JavaScript or email us.' : '자바스크립트를 켜거나 이메일로 문의해 주세요.'}</noscript>
   </form>
-  <dialog id="transfer" aria-labelledby="transfer-title">
-    <h2 id="transfer-title" tabindex="-1" autofocus>{en ? 'International data transfer' : '개인정보 국외 이전 동의'}</h2>
-    <p>{en
-      ? 'Cloudflare, Resend and Google process your inquiry in the US and other countries. Cancel to keep editing without sending.'
-      : '문의 접수와 답변을 위해 Cloudflare, Resend, Google이 미국 등에서 문의 정보를 처리합니다. 취소하면 작성 화면으로 돌아갑니다.'}</p>
-    <details>
-      <summary>{en ? 'Recipients, countries, data and retention' : '이전받는 곳·국가·항목·보관 기간 보기'}</summary>
-      <ContactPrivacy en={en} />
-    </details>
-    <div class="actions">
-      <button class="button" type="button" id="cancel">{en ? 'Cancel' : '취소'}</button>
-      <button class="button primary" type="button" id="confirm" value="confirm">{en ? 'Agree and send' : '국외 이전에 동의하고 보내기'}</button>
-    </div>
-  </dialog>
   <div id="sent" tabindex="-1" role="status" hidden>
     <h2>{en ? 'Message received' : '문의를 접수했어요.'}</h2>
     <p>{en ? 'Keep this reference number.' : '다시 문의하실 때 이 접수 번호를 알려 주세요.'}</p>
@@ -101,9 +86,6 @@ const sitekey = import.meta.env.DEV ? '1x00000000000000000000AA' : '0x4AAAAAAG7i
   const originalHint = hint.textContent;
   const remove = form.querySelector<HTMLButtonElement>('#remove')!;
   const send = form.querySelector<HTMLButtonElement>('[type=submit]')!;
-  const transfer = document.querySelector<HTMLDialogElement>('#transfer')!;
-  const confirm = transfer.querySelector<HTMLButtonElement>('#confirm')!;
-  transfer.querySelector<HTMLButtonElement>('#cancel')!.onclick = () => transfer.close();
   const error = form.querySelector<HTMLElement>('#contact-error')!;
   const sent = document.querySelector<HTMLElement>('#sent')!;
   const label = send.textContent;
@@ -160,7 +142,7 @@ const sitekey = import.meta.env.DEV ? '1x00000000000000000000AA' : '0x4AAAAAAG7i
     return jpg;
   }
   send.disabled = false;
-  form.onsubmit = e => {
+  form.onsubmit = async e => {
     e.preventDefault();
     if (send.disabled) return;
     if (!message.value.trim()) {
@@ -168,20 +150,7 @@ const sitekey = import.meta.env.DEV ? '1x00000000000000000000AA' : '0x4AAAAAAG7i
       message.reportValidity();
       return;
     }
-    if (!form.querySelector<HTMLInputElement>('[name=cf-turnstile-response]')?.value) {
-      error.textContent = verificationHint;
-      error.hidden = false;
-      error.focus();
-      return;
-    }
-    error.hidden = true;
-    transfer.showModal();
-  };
-  confirm.onclick = async () => {
-    if (!transfer.open || send.disabled) return;
-    transfer.close();
-    const data = new FormData(form, send);
-    data.set('transfer', confirm.value);
+    const data = new FormData(form);
     const file = fileInput.files?.[0];
     data.set('id', id);
     if (!device.hidden && include.checked) for (const key of tech) {
@@ -223,10 +192,10 @@ const sitekey = import.meta.env.DEV ? '1x00000000000000000000AA' : '0x4AAAAAAG7i
 <style>
   .contact { display:grid; grid-template-columns: 1fr minmax(0, 1.36fr); gap: clamp(32px,6vw,100px); max-width: 1190px; padding-block:clamp(36px,6vw,96px) 20px; }
   .heading p, #sent p { color:var(--muted); margin:14px 0 8px; font-size:17px; }
-  .heading a, details :global(a), #remove { text-decoration:underline; text-underline-offset:4px; }
+  .heading a, #remove { text-decoration:underline; text-underline-offset:4px; }
   form, label { display:grid; gap:10px; min-width:0; }
   form { gap:24px; }
-  label, summary { font-weight:550; }
+  label { font-weight:550; }
   .pair { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
   select, textarea, [type=email] { background:var(--surface); color:var(--ink); font:inherit; font-weight:400; font-size:16px; border-radius:14px; padding:14px 16px; border:1px solid var(--rule); width:100%; min-width:0; }
   select { appearance:none; height:54px; padding-right:44px; cursor:pointer; }
@@ -262,17 +231,9 @@ const sitekey = import.meta.env.DEV ? '1x00000000000000000000AA' : '0x4AAAAAAG7i
   [type=file] { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
   #remove { margin-left:16px; min-height:44px; }
   small { display:block; margin-top:8px; font-size:14px; overflow-wrap:anywhere; }
-  form details { margin-bottom:-14px; }
-  summary { cursor:pointer; padding-block:10px; color:var(--muted); font-size:15px; text-decoration:underline; text-underline-offset:4px; }
-  form summary { text-align:center; text-wrap:balance; list-style:none; }
-  form summary::-webkit-details-marker { display:none; }
-  details :global(p) { color:var(--muted); margin-top:14px; font-size:15px; }
-  dialog { width:min(480px, 100% - 32px); max-height:85dvh; padding:clamp(20px,4vw,32px); color:var(--ink); background:var(--paper); border:1px solid var(--rule); border-radius:22px; }
-  dialog::backdrop { background:rgb(0 0 0 / .65); }
-  dialog > p { margin-block:14px 6px; }
-  .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
-  .actions .button { flex:auto; }
   .cf-turnstile { margin-block:-12px; }
+  #contact-notice { margin-bottom:-12px; color:var(--muted); font-size:15px; text-align:center; text-wrap:balance; }
+  #contact-notice a { display:block; width:fit-content; padding:10px 4px; margin:0 auto; color:var(--ink); text-decoration:underline; text-underline-offset:4px; }
   .primary { justify-content:center; min-height:54px; }
   .primary:disabled { opacity:.55; cursor:wait; }
   #sent code { display:block; margin-block:12px 24px; }
