@@ -6,12 +6,13 @@ interface Props {
   title: string;
   description: string;
   image?: string;
+  schema?: Record<string, unknown>;
 }
 
-const { title, description, image = '/favicon.svg' } = Astro.props;
+const { title, description, image, schema } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://sanbal.me');
-const socialImage = new URL(image, Astro.site ?? 'https://sanbal.me');
-const fullTitle = title === studio.name ? title : `${title} | ${studio.name}`;
+const socialImage = new URL(image ?? `/social/studio-${locale(Astro.url).en ? 'en' : 'ko'}.jpg`, Astro.site);
+const fullTitle = `${title} | ${studio.name}`;
 const { en, base } = locale(Astro.url);
 const koPath = Astro.url.pathname.slice(base.length);
 const pathname = koPath.replace(/\/+$/, '') || '/';
@@ -36,7 +37,7 @@ const isContactPage = pathname === '/contact';
         language = localStorage.getItem('language') || language;
       } catch {}
       const appLang = url.searchParams.get('appLang');
-      if (url.pathname.startsWith('/contact/') && (appLang === 'ko' || appLang === 'en')) language = appLang;
+      const contactLanguage = url.pathname.startsWith('/contact/') && (appLang === 'ko' || appLang === 'en') ? appLang : null;
       if (selected === 'ko' || selected === 'en') {
         language = selected;
         try { localStorage.setItem('language', language); } catch {}
@@ -48,7 +49,7 @@ const isContactPage = pathname === '/contact';
         document.documentElement.lang = language;
       } else if (document.documentElement.lang === 'ko') {
         const legacy = url.hash === '#english' && url.pathname.startsWith('/apps/voltipop/');
-        if (legacy || language === 'en') {
+        if (legacy || (selected !== 'ko' && (selected === 'en' || contactLanguage === 'en'))) {
           url.pathname = '/en' + pagePath;
           if (legacy) url.hash = '';
           location.replace(url);
@@ -61,6 +62,7 @@ const isContactPage = pathname === '/contact';
         }
       } catch {}
     </script>
+    {pathname === '/' && <meta name="google-site-verification" content="gQ9hdn2RhGOf0VcvIv--23e79RrpB1u4SC8WQGo2xkc" />}
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin="anonymous" />
@@ -81,6 +83,7 @@ const isContactPage = pathname === '/contact';
       <link rel="alternate" hreflang="en" href={new URL('/en' + koPath, Astro.site)} />
     </>}
     <title>{fullTitle}</title>
+    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />}
     <meta name="description" content={description} />
     <meta property="og:site_name" content={studio.name} />
     <meta property="og:title" content={fullTitle} />
@@ -88,13 +91,15 @@ const isContactPage = pathname === '/contact';
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={socialImage} />
-    <meta property="og:image:alt" content={description} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
     <meta property="og:locale" content={en ? 'en_US' : 'ko_KR'} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
-    <meta name="twitter:image:alt" content={description} />
+    <meta name="twitter:image:alt" content={title} />
   </head>
   <body>
     <a class="skip-link" href="#main">{en ? 'Skip to content' : '본문으로 이동'}</a>

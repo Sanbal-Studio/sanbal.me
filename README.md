@@ -19,13 +19,17 @@
 
 ## Languages
 
-한국어 주소는 그대로 유지하고 영어 페이지는 `/en/` 아래에 만든다. 저장한 언어가 없으면 브라우저 언어 목록에서 한국어와 영어 중 먼저 나오는 언어를 사용하며, 둘 다 없으면 영어로 표시한다. 헤더에서 언어를 선택하면 브라우저에 저장된다. `/en/` 직접 링크는 항상 영어로 열린다.
+한국어 주소는 그대로 유지하고 영어 페이지는 `/en/` 아래에 만든다. 주소의 언어를 유지한다. 헤더에서 언어를 선택하면 해당 언어의 같은 문서로 이동한다. 앱이 전달한 문의 언어와 기존 볼티팝 #english 경로는 명시적 선택으로 처리한다.
 
 앱의 공통 정보는 `src/data/apps.json`, 영어 문구와 이미지 설명은 `src/data/en.json`에서 관리한다. 영문 본문은 각 앱의 `*.en.mdx` 파일에 둔다. `localizedScreenshots`가 켜진 앱은 설명 순서에 맞춰 `screenshot_1-en.png`와 660·990px WebP 파일을 사용한다.
 
+## 검색과 공유
+
+빌드가 생성한 한영 문서로 sitemap.xml을 만든다. `pnpm build`에서 내부 링크, 대표 URL, 언어 쌍, 제목과 설명, 구조화 데이터, 공유 이미지 파일을 검증한다. 앱을 추가할 때 두 언어의 searchTitle, summary, supportSummary, privacySummary와 public/social의 1200×630 JPG를 함께 준비한다. 사이트맵에는 문의 선택값과 API 주소를 넣지 않는다.
+
 ## App listing API
 
-공개 중인 Sanbal Studio 앱 목록은 아래 정적 JSON API로 조회할 수 있습니다. `comingSoon` 상태의 앱은 포함하지 않습니다.
+공개 중인 Sanbal Studio 앱 목록은 아래 정적 JSON API로 조회할 수 있습니다. 각 항목의 detailUrl, supportUrl, privacyUrl은 한국어 문서이고 english에 대응하는 영문 주소가 있습니다. `comingSoon` 상태의 앱은 포함하지 않습니다.
 
 ```sh
 curl https://sanbal.me/api/apps.json

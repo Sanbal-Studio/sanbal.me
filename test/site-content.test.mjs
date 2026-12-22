@@ -58,7 +58,7 @@ describe('sanbal.me site content contract', () => {
         assert.ok(en.alts.length > 0);
         en.alts.forEach((alt, i) => {
           assert.ok(alt);
-          assert.ok(exists(`public/assets/apps/${app.slug}/screenshot_${i + 1}-en.png`));
+          assert.ok(exists('public' + app.screenshots[i].src.replace('.png', '-en.png')));
         });
       } else {
         assert.equal(en.alts.length, app.screenshots.length);
@@ -73,7 +73,7 @@ describe('sanbal.me site content contract', () => {
         }
       }
     }
-    for (const [slug, count] of Object.entries({ seureuk: 5, frep: 6, 'not-todo': 6, 'walk-bingo': 8, voltipop: 6 })) {
+    for (const [slug, count] of Object.entries({ seureuk: 4, frep: 6, 'not-todo': 6, 'walk-bingo': 8, voltipop: 6 })) {
       const app = apps.find(item => item.slug === slug);
       assert.equal(app.status, 'published');
       assert.equal(app.screenshots.length, count);
@@ -89,7 +89,7 @@ describe('sanbal.me site content contract', () => {
     }
   });
 
-  it('respects language order, explicit overrides, deep links and direct English URLs', () => {
+  it('preserves the requested language path unless explicitly overridden', () => {
     const layout = readFileSync(new URL('src/layouts/SiteLayout.astro', root), 'utf8');
     const script = layout.split('<script is:inline>')[1].split('</script>')[0];
     const visit = (path, languages, saved) => {
@@ -111,11 +111,13 @@ describe('sanbal.me site content contract', () => {
       return { destination, saved };
     };
     assert.equal(visit('/', ['ko-KR', 'en-US']).destination, undefined);
-    assert.equal(visit('/contact/?source=web#support', ['en-GB', 'ko']).destination, '/en/contact/?source=web#support');
+    assert.equal(visit('/contact/?source=web#support', ['en-GB', 'ko']).destination, undefined);
     assert.deepEqual(visit('/contact/?app=seureuk&appLang=ko', ['en'], 'en'), { destination: undefined, saved: 'en' });
     assert.equal(visit('/contact/?app=seureuk&appLang=en', ['ko']).destination, '/en/contact/?app=seureuk&appLang=en');
+    assert.equal(visit('/apps/seureuk/', ['ja-JP']).destination, undefined);
+    assert.equal(visit('/apps/frep/?lang=en#support', ['ko']).destination, '/en/apps/frep/#support');
     assert.equal(visit('/en/', ['ko']).destination, undefined);
-    assert.equal(visit('/', ['ko'], 'en').destination, '/en/');
+    assert.equal(visit('/', ['ko'], 'en').destination, undefined);
     assert.equal(visit('/', ['en'], 'ko').destination, undefined);
     assert.deepEqual(visit('/?lang=ko', ['en'], 'en'), { destination: undefined, saved: 'ko' });
     assert.equal(visit('/apps/voltipop/privacy/#english', ['ko']).destination, '/en/apps/voltipop/privacy/');
@@ -168,7 +170,7 @@ describe('sanbal.me site content contract', () => {
       assert.ok(app.tagline);
       assert.ok(app.summary);
       assert.ok(app.supportUrl);
-      assert.equal(app.privacyUrl, `/apps/${app.slug}/privacy`);
+      assert.equal(app.privacyUrl, `/apps/${app.slug}/privacy/`);
       assert.ok(exists(app.icon.replace(/^\//, 'public/')), `${app.slug} icon exists`);
 
       for (const screenshot of app.screenshots) {
@@ -203,7 +205,7 @@ describe('sanbal.me site content contract', () => {
 
     for (const app of content.apps) {
       if (app.termsUrl !== undefined) {
-        assert.equal(app.termsUrl, `/apps/${app.slug}/terms`);
+        assert.equal(app.termsUrl, `/apps/${app.slug}/terms/`);
         assert.ok(
           exists(join('src/content/apps', app.slug, 'terms.mdx')),
           `${app.slug} terms.mdx exists`,
@@ -214,7 +216,7 @@ describe('sanbal.me site content contract', () => {
     const picmory = content.apps.find((app) => app.slug === 'picmory');
 
     assert.ok(picmory);
-    assert.equal(picmory.termsUrl, '/apps/picmory/terms');
+    assert.equal(picmory.termsUrl, '/apps/picmory/terms/');
   });
 
   it('keeps the finalized Picmory legal clauses and effective date', () => {
@@ -265,8 +267,8 @@ describe('sanbal.me site content contract', () => {
 
   it('links Picmory details to the site legal pages', () => {
     const detail = readFileSync(new URL('src/content/apps/picmory/detail.mdx', root), 'utf8');
-    assert.ok(detail.includes('[이용약관 보기](https://sanbal.me/apps/picmory/terms)'));
-    assert.ok(detail.includes('[개인정보처리방침 보기](https://sanbal.me/apps/picmory/privacy)'));
+    assert.ok(detail.includes('[이용약관 보기](https://sanbal.me/apps/picmory/terms/)'));
+    assert.ok(detail.includes('[개인정보처리방침 보기](https://sanbal.me/apps/picmory/privacy/)'));
     assert.doesNotMatch(detail, /notion\.(?:site|so)/);
   });
 

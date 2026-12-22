@@ -1,10 +1,8 @@
-> Pre-release draft based on the current Frep iOS implementation. The operator must confirm and update the outstanding items before publication.
-
 ## 1. Controller
 
 - Service: Frep
-- Controller, representative and business address: pending confirmation
-- Privacy officer’s name, position and phone: pending confirmation
+- Controller: Sanbal Studio
+- Privacy officer: 김현균
 - Privacy inquiries: [contact@sanbal.me](mailto:contact@sanbal.me)
 
 The privacy officer oversees processing and handles questions and rights requests.
@@ -53,8 +51,8 @@ Automated extraction, search and recommendations do not make decisions with lega
 | YouTube OAuth tokens | Until expiration, disconnection or revocation. Tokens are in iOS Keychain. The operator does not store raw tokens. |
 | Firebase Functions request documents | 24 hours for deduplication and retries |
 | Media cache | Default expiration of 30 days for artist profiles and YouTube IDs, 14 days for tracks and six hours for unsuccessful lookups |
-| Shared festival and image extraction cache | Pending confirmation. Final retention and deletion jobs must be established before launch. |
-| Operational logs | Pending confirmation under Firebase, Google Cloud and internal settings. No original images, Base64 images, API keys or raw OAuth tokens in logs. |
+| Shared festival and image extraction cache | No single deletion period is set for all shared extraction results. Contact us under Section 10 to request deletion. |
+| Operational logs | Retention follows Firebase and Google Cloud logging settings and internal policies. No original images, Base64 images, API keys or raw OAuth tokens in logs. |
 
 We separate legally required information until the statutory period ends and then promptly destroy it. No payment implementation processing e-commerce transaction records was identified in the current repository.
 
@@ -105,9 +103,9 @@ Whether statutory transfer requirements apply and whether automatic transfer wil
 
 ## 10. Privacy officer and access requests
 
-The officer’s name, position and phone remain unconfirmed. Frep’s privacy contact handles access and rights requests at contact@sanbal.me.
+For access and other rights requests, contact Frep’s privacy officer, 김현균, at [contact@sanbal.me](mailto:contact@sanbal.me).
 
-The operator gives the officer authority and resources to oversee processing and protect users. The draft reflects the ultimate responsibility of the proprietor or representative under Article 30-3 of Korea’s Personal Information Protection Act, effective September 11, 2026.
+The operator gives the officer authority and resources to oversee processing and protect users. This policy reflects the ultimate responsibility of the proprietor or representative under Article 30-3 of Korea’s Personal Information Protection Act, effective September 11, 2026.
 
 ## 11. Safeguards
 
@@ -143,8 +141,6 @@ We may update this policy when laws, features, processors, transfer recipients o
 
 Version 0.1, July 23, 2026 — draft based on the current implementation.
 
-## 17. Items to confirm before launch
-
-The operator must finalize business identity, representative, address and officer details, shared cache retention and cleanup, Firebase and Cloud retention and regions, Apple, Google and Deezer processing and transfer contracts and notices, YouTube disconnection and token deletion controls, and purchaser IDs, transactions and App Store processing if purchases are introduced. The final policy URL must be added to Remote Config and App Store metadata.
+Version 0.2, December 22, 2026 — updated the controller, privacy officer, contact details and shared support form notice.
 
 [Personal Information Protection Act, Articles 30 and 30-3](https://www.law.go.kr/법령/개인정보보호법) · [PIPC drafting guidance, April 2025](https://www.pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=D010030000&nttId=11134)

@@ -30,6 +30,9 @@ export interface AppInfo {
   status: AppStatus;
   tagline: string;
   summary: string;
+  searchTitle: string;
+  supportSummary: string;
+  privacySummary: string;
   icon: string;
   screenshots: AppScreenshot[];
   appStoreUrl: string;
@@ -60,16 +63,16 @@ export function locale(url: URL) {
 
 export const englishApps = apps.map((app): AppInfo => {
   const translations = english[app.slug as keyof typeof english];
-  const { name, tagline, summary, alts } = translations;
+  const { name, tagline, summary, searchTitle, supportSummary, privacySummary, alts } = translations;
   return {
     ...app,
-    name, tagline, summary,
+    name, tagline, summary, searchTitle, supportSummary, privacySummary,
     appStoreUrl: app.slug === 'frep' ? app.appStoreUrl : app.appStoreUrl.replace('/kr/app/', '/app/'),
     supportUrl: '/en' + app.supportUrl,
     privacyUrl: '/en' + app.privacyUrl,
     termsUrl: app.termsUrl && '/en' + app.termsUrl,
     screenshots: 'localizedScreenshots' in translations && translations.localizedScreenshots
-      ? alts.map((alt, i) => ({ alt, src: `/assets/apps/${app.slug}/screenshot_${i + 1}-en.png` }))
+      ? alts.map((alt, i) => ({ alt, src: app.screenshots[i].src.replace('.png', '-en.png') }))
       : app.screenshots.map((shot, i) => ({ ...shot, alt: alts[i] })),
   };
 });

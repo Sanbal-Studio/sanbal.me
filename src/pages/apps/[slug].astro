@@ -23,17 +23,32 @@ const list = en ? englishApps : apps;
 const next = list[(list.findIndex((item) => item.slug === app.slug) + 1) % list.length];
 const detailModules = import.meta.glob('../../content/apps/*/detail*.mdx');
 const detailPath = `../../content/apps/${app.slug}/detail${en ? ".en" : ""}.mdx`;
+const alternate = (en ? apps : englishApps).find(item => item.slug === app.slug)!;
+const publisher = { '@type': 'Organization', '@id': new URL('/#studio', Astro.site).href, name: 'Sanbal Studio' };
+const software = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  '@id': new URL(`/apps/${app.slug}/#app`, Astro.site).href,
+  name: app.name,
+  alternateName: alternate.name === app.name ? undefined : alternate.name,
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  description: app.summary,
+  image: new URL(app.icon, Astro.site).href,
+  operatingSystem: [app.appStoreUrl && 'iOS', app.googlePlayUrl && 'Android'].filter(Boolean),
+  downloadUrl: [app.appStoreUrl, app.googlePlayUrl].filter(Boolean),
+  publisher,
+};
 const Detail = ((await detailModules[detailPath]()) as { default: never }).default;
 ---
 
-<SiteLayout title={app.name} description={app.summary} image={app.icon}>
+<SiteLayout title={app.searchTitle} description={app.summary} image={`/social/${app.slug}-${en ? "en" : "ko"}.jpg`} schema={software}>
   <header class="section narrow">
     <Breadcrumbs items={[{ label: en ? 'Home' : '홈', href: base + '/' }, { label: en ? 'Apps' : '앱', href: base + '/#apps' }, { label: app.name }]} />
     <div class="identity">
       <ResponsiveImage class="app-icon" src={app.icon} alt="" width="1024" height="1024" widths={[192,384]} sizes="76px" />
       <div>
         <h1>{app.name}</h1>
-        <p>{app.tagline}</p>
+        <p>{app.summary}</p>
       </div>
     </div>
     <div class="button-row">

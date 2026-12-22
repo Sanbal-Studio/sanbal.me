@@ -9,7 +9,7 @@ interface Props {
 const { app, loading } = Astro.props;
 const asset = (name: string) => `/assets/apps/${app.slug}/${name}.webp`;
 const shot = (n: number) => app.screenshots[n - 1].src.replace('.png', '-660.webp');
-const phones = app.slug === 'seureuk' ? [3, 5, 1].map(shot)
+const phones = app.slug === 'seureuk' ? [3, 4, 1].map(shot)
   : app.slug === 'picmory' ? [5, 4, 6, 3].map(shot)
   : app.slug === 'frep' ? ['playlist', 'timetable', 'catalog'].map(asset)
   : null;

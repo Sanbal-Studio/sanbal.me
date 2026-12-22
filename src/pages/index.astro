@@ -3,9 +3,19 @@ import AppCard from '../components/AppCard.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { apps, englishApps, locale, studio } from '../data/apps';
 const { en, base } = locale(Astro.url);
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': new URL('/#studio', Astro.site).href,
+  name: 'Sanbal Studio',
+  alternateName: studio.name,
+  url: Astro.site!.href,
+  email: studio.email,
+  sameAs: Object.values(studio.links),
+};
 ---
 
-<SiteLayout title={studio.name} description={en ? 'Discover Seureuk, Picmory, Not Todo, Walk Bingo, VoltiPop and Frep. Find downloads, screenshots and support.' : studio.description} image={en ? '/assets/apps/seureuk/cover-en.webp' : '/assets/apps/seureuk/cover.webp'}>
+<SiteLayout title={en ? 'Sanbal Studio – Independent apps and games' : 'Sanbal Studio – 가계부, 사진, 습관 관리 앱과 게임'} description={en ? 'Discover Seureuk, Picmory, Not Todo, Walk Bingo, VoltiPop and Frep. Find downloads, screenshots and support.' : studio.description} schema={organization}>
   <section class="intro wrap">
     <h1>
       {en ? <>

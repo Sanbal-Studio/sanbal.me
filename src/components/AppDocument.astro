@@ -19,9 +19,9 @@ const titles = {
   terms: en ? 'Terms of Service' : '이용약관',
 };
 const leads = {
-  support: app.summary,
-  privacy: en ? 'Learn what information the app uses and how to manage your choices.' : '앱을 사용하며 처리되는 정보와 이용자에게 보장되는 선택권을 안내합니다.',
-  terms: en ? 'Your rights and responsibilities when using the service.' : '서비스 이용과 관련한 회사와 이용자의 권리·의무를 안내합니다.',
+  support: app.supportSummary,
+  privacy: app.privacySummary,
+  terms: en ? `Read the terms for using ${app.name}, including account eligibility, membership and service rules.` : `${app.name} 가입 자격과 회원 탈퇴, 서비스 이용에 관한 권리와 의무를 안내합니다.`,
 };
 const detail = `${base}/apps/${app.slug}/`;
 const docs = import.meta.glob('../content/apps/*/*.mdx');
@@ -29,7 +29,7 @@ const path = `../content/apps/${app.slug}/${kind}${en ? '.en' : ''}.mdx`;
 const Content = ((await docs[path]()) as { default: never }).default;
 ---
 
-<SiteLayout title={`${app.name} ${titles[kind]}`} description={leads[kind]} image={app.icon}>
+<SiteLayout title={`${app.name} ${titles[kind]}`} description={leads[kind]} image={`/social/${app.slug}-${en ? "en" : "ko"}.jpg`}>
   <header class="section narrow">
     <Breadcrumbs items={[
       { label: en ? 'Home' : '홈', href: base + '/' },

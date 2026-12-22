@@ -2,20 +2,22 @@
   "seureuk": {
     "name": "Seureuk",
     "tagline": "Track what you spend and earn",
-    "summary": "Record income and expenses on your iPhone, check your monthly budget and sync with iCloud if you choose. No account required.",
+    "summary": "Seureuk lets you log income and expenses on iPhone with just an amount. Set a monthly budget and review entries by date without an account. iCloud sync is optional.",
     "alts": [
       "Log the price of a coffee without entering a store name.",
       "Set a monthly budget and see what is left.",
       "Check daily spending on the calendar.",
-      "See your remaining budget on a Home Screen widget.",
       "Record income from a secondhand sale."
     ],
-    "localizedScreenshots": true
+    "localizedScreenshots": true,
+    "searchTitle": "Seureuk – iPhone expense tracker and monthly budget",
+    "supportSummary": "Learn how to track expenses in Seureuk without iCloud, set a monthly budget and report a problem without sharing personal financial details.",
+    "privacySummary": "See how Seureuk handles on-device records, optional iCloud sync, usage reports and email signups for Seureuk Pro."
   },
   "picmory": {
     "name": "Picmory",
     "tagline": "A home for your photo booth strips",
-    "summary": "Keep photo booth strips, photos and videos together. Scan a QR code or pick photos from your library, then organize them into albums.",
+    "summary": "Save photo strips and videos from supported photo booths on iPhone and Android. Scan a QR code in Picmory and sort your memories into albums.",
     "alts": [
       "Photo booth memories in Picmory",
       "Albums of photo strips",
@@ -23,12 +25,15 @@
       "Importing photos from an album",
       "Automatic video upload",
       "Favorite albums"
-    ]
+    ],
+    "searchTitle": "Picmory – Save photo booth pictures and videos by QR code",
+    "supportSummary": "Troubleshoot QR scanning and uploads in Picmory, organize your albums and learn how to delete your account.",
+    "privacySummary": "Find out where Picmory stores photos, videos and account information and what happens to your data when you delete your account."
   },
   "not-todo": {
     "name": "Not Todo",
     "tagline": "A habit garden that grows without daily check-ins",
-    "summary": "Choose a habit to cut back on and mark only the exceptions. See the past week in your garden and a full year on the calendar.",
+    "summary": "Cut back on habits without daily check-ins. Not Todo for iPhone lets you mark only exceptions, see your week as a garden and review 365 days on the calendar.",
     "alts": [
       "Today’s promises and the seven-day garden",
       "Marking exceptions only",
@@ -36,12 +41,15 @@
       "A year of monthly calendars",
       "Editing a past day",
       "Choosing repeat days"
-    ]
+    ],
+    "searchTitle": "Not Todo – Track habits by logging exceptions",
+    "supportSummary": "Learn how to edit yesterday’s entry in Not Todo, find your saved data and check your reminder settings.",
+    "privacySummary": "Read how Not Todo handles local habit records, notifications, app diagnostics and advertising choices."
   },
   "walk-bingo": {
     "name": "Walk Bingo",
     "tagline": "Turn your neighborhood into a bingo board",
-    "summary": "Fill a 25-square board with photos from your walk. Collect 100 neighborhood sights in your field guide and earn eight walking stamps.",
+    "summary": "Turn a walk into a photo scavenger hunt with Walk Bingo. Fill 25 squares, get hints and collect 100 neighborhood sights in your field guide.",
     "alts": [
       "Starting a walk",
       "Five squares in a row",
@@ -51,12 +59,15 @@
       "A field guide with 100 sights",
       "Eight walking stamps",
       "Past walks by date"
-    ]
+    ],
+    "searchTitle": "Walk Bingo – A 5×5 photo scavenger hunt for iPhone",
+    "supportSummary": "Find out where Walk Bingo keeps your photos, how to finish a walk without a bingo and how to share a postcard without Instagram.",
+    "privacySummary": "Learn how Walk Bingo stores walk records and photos, uses camera and photo permissions and handles deletion requests."
   },
   "voltipop": {
     "name": "VoltiPop",
     "tagline": "Spin the box and find a match in 3D",
-    "summary": "Drop matching balls into a glass box to merge them. Rotate the box to spot a gap and set off a chain reaction with a single drop.",
+    "summary": "Rotate the box and merge matching balls in VoltiPop. Classic and Daily Challenge save separately, so you can resume either game offline.",
     "alts": [
       "VoltiPop start screen",
       "Merging fruit in Classic mode",
@@ -65,12 +76,15 @@
       "The gem theme and theme picker",
       "A Stage 10 watermelon"
     ],
-    "localizedScreenshots": true
+    "localizedScreenshots": true,
+    "searchTitle": "VoltiPop – Offline 3D fruit merge game for iPhone",
+    "supportSummary": "Learn how to aim, rotate the box, resume a saved game, restore VoltiPop Premium and report an inappropriate ad.",
+    "privacySummary": "Review how VoltiPop handles saved games, analytics and tracking preferences, advertising and Premium purchase information."
   },
   "frep": {
     "name": "Frep",
     "tagline": "From festival playlists to set times",
-    "summary": "Save a festival, listen to the lineup and check set times by stage. Get a reminder before your favorite artists go on.",
+    "summary": "Plan a festival day on iPhone with Frep. Compare set times across stages, export daily playlists to Apple Music and get reminders for your favorite artists.",
     "alts": [
       "Browse festivals and preview tracks by artist.",
       "Check the dates and lineup before saving a festival.",
@@ -78,6 +92,9 @@
       "Tap a heart to mark the artists you want to see.",
       "Compare set times by day and stage.",
       "Preview songs and export a playlist to Apple Music."
-    ]
+    ],
+    "searchTitle": "Frep – Festival schedules and Apple Music playlists",
+    "supportSummary": "Set up Frep performance reminders and festival updates, check music permissions and resume interrupted Apple Music playlist exports.",
+    "privacySummary": "Read how Frep handles lineup images, timetable information, music service connections and festival notifications."
   }
 }
