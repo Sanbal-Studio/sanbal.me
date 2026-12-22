@@ -11,11 +11,11 @@ interface Props {
 
 const { title, description, image, schema } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://sanbal.me');
-const socialImage = new URL(image ?? `/social/studio-${locale(Astro.url).en ? 'en' : 'ko'}.jpg`, Astro.site);
-const fullTitle = `${title} | ${studio.name}`;
 const { en, base } = locale(Astro.url);
+const socialImage = new URL(image ?? `/social/studio-${en ? 'en' : 'ko'}.jpg?v=2`, Astro.site);
 const koPath = Astro.url.pathname.slice(base.length);
 const pathname = koPath.replace(/\/+$/, '') || '/';
+const fullTitle = pathname === '/' ? title : `${title} | ${studio.name}`;
 const isAppsPage = pathname.startsWith('/apps/');
 const isContactPage = pathname === '/contact';
 ---

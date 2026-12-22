@@ -14,6 +14,7 @@ for (const file of pages) {
   const html = read(file);
   const canonical = origin + '/' + file.slice(0, -'index.html'.length);
   assert.ok(html.includes(`rel="canonical" href="${canonical}"`), file);
+  assert.doesNotMatch(html, /<meta\b[^>]*"(?:og|twitter):[^>]*Sanbal Studio/i, file);
   assert.equal((html.match(/<h1\b/g) ?? []).length, 1, file);
   for (const [set, value] of [[titles, html.match(/<title>([^<]+)<\/title>/)?.[1]],
     [descriptions, html.match(/name="description" content="([^"]+)"/)?.[1]]]) {

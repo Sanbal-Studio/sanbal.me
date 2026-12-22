@@ -6,7 +6,7 @@ import { apps, englishApps, locale, studio } from '../data/apps';
 const { en } = locale(Astro.url);
 ---
 
-<SiteLayout title={en ? 'Contact' : '문의'} description={en ? 'Contact Sanbal Studio about an app, report a problem or suggest a feature. Include your email if you’d like a reply.' : '앱을 선택해 오류를 신고하거나 기능을 제안하세요. 답변이 필요하면 이메일 주소를 남겨 주세요. Sanbal Studio 일반문의도 받습니다.'}>
+<SiteLayout title={en ? 'Contact' : '문의'} description={en ? `Contact ${studio.name} about an app, report a problem or suggest a feature. Include your email if you’d like a reply.` : `앱을 선택해 오류를 신고하거나 기능을 제안하세요. 답변이 필요하면 이메일 주소를 남겨 주세요. ${studio.name} 일반문의도 받습니다.`}>
   <ContactForm en={en} />
   <section class="wrap split" id="support">
     <h2 lang="en">App Support</h2>

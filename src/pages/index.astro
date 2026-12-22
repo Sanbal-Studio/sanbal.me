@@ -3,6 +3,7 @@ import AppCard from '../components/AppCard.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { apps, englishApps, locale, studio } from '../data/apps';
 const { en, base } = locale(Astro.url);
+const title = `${studio.name} – ${en ? 'Independent apps and games' : '가계부, 사진, 습관 관리 앱과 게임'}`;
 const organization = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -15,7 +16,7 @@ const organization = {
 };
 ---
 
-<SiteLayout title={en ? 'Sanbal Studio – Independent apps and games' : 'Sanbal Studio – 가계부, 사진, 습관 관리 앱과 게임'} description={en ? 'Discover Seureuk, Picmory, Not Todo, Walk Bingo, VoltiPop and Frep. Find downloads, screenshots and support.' : studio.description} schema={organization}>
+<SiteLayout title={title} description={en ? 'Discover Seureuk, Picmory, Not Todo, Walk Bingo, VoltiPop and Frep. Find downloads, screenshots and support.' : studio.description} schema={organization}>
   <section class="intro wrap">
     <h1>
       {en ? <>
