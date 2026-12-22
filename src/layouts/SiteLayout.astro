@@ -35,6 +35,8 @@ const isContactPage = pathname === '/contact';
       try {
         language = localStorage.getItem('language') || language;
       } catch {}
+      const appLang = url.searchParams.get('appLang');
+      if (url.pathname.startsWith('/contact/') && (appLang === 'ko' || appLang === 'en')) language = appLang;
       if (selected === 'ko' || selected === 'en') {
         language = selected;
         try { localStorage.setItem('language', language); } catch {}

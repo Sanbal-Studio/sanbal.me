@@ -59,7 +59,7 @@ Cloudflare 배포용 인증 정보는 GitHub에 저장할 필요가 없습니다
 
 ## 공통 문의
 
-앱별 지원 페이지는 `/contact/?app=seureuk` 형식으로 연결한다. 영어는 `/en/contact/`다. 앱은 `app`에 apps.json의 공개 slug를 넣고, 필요하면 `platform=ios&version=1.0.2&build=8`을 추가한다. 버전은 숫자와 점만 지원한다. 이름, 사용자 ID, 이메일, 문의 내용은 URL에 넣지 않는다. 새 앱은 스토어 링크와 함께 공개하면 폼과 서버가 같은 카탈로그를 사용한다.
+앱별 지원 페이지는 `/contact/?app=seureuk` 형식으로 연결한다. 영어는 `/en/contact/`다. 앱은 `app`에 apps.json의 공개 slug를 넣고, 필요하면 `platform=ios&version=1.0.2&build=8`을 추가한다. `appLang=ko` 또는 `appLang=en`은 사이트의 언어 설정을 바꾸지 않고 해당 폼에만 적용한다. 버전은 숫자와 점만 지원한다. 이름, 사용자 ID, 이메일, 문의 내용은 URL에 넣지 않는다. 새 앱은 스토어 링크와 함께 공개하면 폼과 서버가 같은 카탈로그를 사용한다.
 
 웹은 기존 사이트 배포를 따른다. `contact/`의 API는 별도 Worker다. Worker 변경 시 이 디렉터리에서 `wrangler deploy --config contact/wrangler.jsonc`로 배포한다. 새 환경에는 먼저 D1에 `contact/schema.sql`을 적용하고 비공개 R2 버킷에 30일 만료 규칙을 설정한다. Worker 비밀 값은 `TURNSTILE_SECRET`과 sanbal.me 발송 전용 `RESEND_API_KEY`다. Turnstile은 sanbal.me의 contact 동작만 허용한다. 로컬 dev의 테스트 키를 운영 빌드에 사용하지 않는다.
 

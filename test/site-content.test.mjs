@@ -112,6 +112,8 @@ describe('sanbal.me site content contract', () => {
     };
     assert.equal(visit('/', ['ko-KR', 'en-US']).destination, undefined);
     assert.equal(visit('/contact/?source=web#support', ['en-GB', 'ko']).destination, '/en/contact/?source=web#support');
+    assert.deepEqual(visit('/contact/?app=seureuk&appLang=ko', ['en'], 'en'), { destination: undefined, saved: 'en' });
+    assert.equal(visit('/contact/?app=seureuk&appLang=en', ['ko']).destination, '/en/contact/?app=seureuk&appLang=en');
     assert.equal(visit('/en/', ['ko']).destination, undefined);
     assert.equal(visit('/', ['ko'], 'en').destination, '/en/');
     assert.equal(visit('/', ['en'], 'ko').destination, undefined);
