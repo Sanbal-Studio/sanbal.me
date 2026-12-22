@@ -56,3 +56,11 @@ curl https://sanbal.me/api/apps.json
 
 GitHub Pages에서 제공하는 프로젝트 경로는 `https://sanbal-studio.github.io/sanbal.me/`입니다. 저장소 이름 변경으로 기존 루트 경로는 더 이상 제공되지 않습니다. 앱에는 `https://sanbal.me`를 기준으로 한 URL을 사용합니다.
 Cloudflare 배포용 인증 정보는 GitHub에 저장할 필요가 없습니다.
+
+## 공통 문의
+
+앱별 지원 페이지는 `/contact/?app=seureuk` 형식으로 연결한다. 영어는 `/en/contact/`다. 앱은 `app`에 apps.json의 공개 slug를 넣고, 필요하면 `platform=ios&version=1.0.2&build=8`을 추가한다. 버전은 숫자와 점만 지원한다. 이름, 사용자 ID, 이메일, 문의 내용은 URL에 넣지 않는다. 새 앱은 스토어 링크와 함께 공개하면 폼과 서버가 같은 카탈로그를 사용한다.
+
+웹은 기존 사이트 배포를 따른다. `contact/`의 API는 별도 Worker다. Worker 변경 시 이 디렉터리에서 `wrangler deploy --config contact/wrangler.jsonc`로 배포한다. 새 환경에는 먼저 D1에 `contact/schema.sql`을 적용하고 비공개 R2 버킷에 30일 만료 규칙을 설정한다. Worker 비밀 값은 `TURNSTILE_SECRET`과 sanbal.me 발송 전용 `RESEND_API_KEY`다. Turnstile은 sanbal.me의 contact 동작만 허용한다. 로컬 dev의 테스트 키를 운영 빌드에 사용하지 않는다.
+
+문의는 D1의 inquiries에 저장된다. 메일에서 접수 번호를 확인하고 첨부파일은 Cloudflare 로그인 후 R2의 sanbal-contact-files에서 메일에 적힌 키로 찾는다. R2 공개 액세스는 끈 상태로 유지한다. 답변이 끝나면 status를 closed로 표시한다. 삭제 요청이 오면 신청인 확인 후 해당 접수 번호의 이미지와 행, 관련 메일을 정리한다. 알림 전송이 실패해도 접수는 유지된다. 15분마다 최대 23시간 동안 재시도하며, 이후에는 notified_at이 비어 있는 행을 직접 확인한다. 접수 자료는 365일, 이미지 30일, 문의 메일은 처리 완료 후 최대 1년 보관한다.

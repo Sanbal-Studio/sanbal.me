@@ -25,3 +25,7 @@ pnpm-debug.log*
 
 .superpowers/
 .cloudflare/
+
+# Local Worker state
+.wrangler/
+.dev.vars*

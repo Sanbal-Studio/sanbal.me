@@ -1,4 +1,5 @@
 ---
+import ContactForm from '../components/ContactForm.astro';
 import ResponsiveImage from '../components/ResponsiveImage.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { apps, englishApps, locale, studio } from '../data/apps';
@@ -6,11 +7,7 @@ const { en } = locale(Astro.url);
 ---
 
 <SiteLayout title={en ? 'Contact' : '문의'} description={en ? 'Find app support, contact sanbal.me or follow us on social media.' : 'sanbal.me 앱 지원과 제휴 문의, 소셜 채널을 한곳에서 확인하세요.'}>
-  <section class="intro wrap">
-    <h1>{en ? 'Have a question or suggestion?' : '궁금한 점이나 제안이 있다면'}<br /><strong>{en ? 'Send us an email.' : '이메일로 들려주세요.'}</strong></h1>
-    <a class="action" href={`mailto:${studio.email}`}><span>{studio.email}</span></a>
-    <a class="line" href="#support" aria-label={en ? 'Go to app support' : '앱별 지원으로 이동'}></a>
-  </section>
+  <ContactForm en={en} />
   <section class="wrap split" id="support">
     <h2 lang="en">App Support</h2>
     <ul>

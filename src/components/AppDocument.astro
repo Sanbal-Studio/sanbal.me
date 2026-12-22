@@ -1,4 +1,5 @@
 ---
+import ContactPrivacy from './ContactPrivacy.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import ResponsiveImage from './ResponsiveImage.astro';
@@ -43,7 +44,8 @@ const Content = ((await docs[path]()) as { default: never }).default;
         <p class="lead">{leads[kind]}</p>
         <div class="button-row">
           {kind === 'support' ? <>
-            <a class="button primary" href={mailtoForApp(app, en)}>{en ? 'Email support' : '이메일 문의'}</a>
+            <a class="button primary" href={`${base}/contact/?app=${app.slug}`}>{en ? 'Contact us' : '문의하기'}</a>
+            <a class="button" href={mailtoForApp(app, en)}>{en ? 'Email support' : '이메일 문의'}</a>
             <StoreLinks app={app} />
             <a class="button" href={detail}>{en ? 'App details' : '앱 상세 보기'}</a>
             <a class="button subtle" href={app.privacyUrl}>{titles.privacy}</a>
@@ -58,6 +60,10 @@ const Content = ((await docs[path]()) as { default: never }).default;
   <section class="section narrow">
     <article class="prose" id={en ? 'english' : undefined}>
       <Content />
+      {kind === 'privacy' && <>
+        <h2 id="contact-privacy">{en ? 'sanbal.me contact form' : 'sanbal.me 공통 문의 양식'}</h2>
+        <ContactPrivacy en={en} />
+      </>}
     </article>
   </section>
 </SiteLayout>

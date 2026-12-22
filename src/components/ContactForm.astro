@@ -1,0 +1,226 @@
+---
+import { apps, englishApps, studio } from '../data/apps';
+import { categories, notice } from '../../contact/options.mjs';
+import ContactPrivacy from './ContactPrivacy.astro';
+const { en } = Astro.props;
+const items = (en ? englishApps : apps).filter(app => app.status === 'published');
+const sitekey = import.meta.env.DEV ? '1x00000000000000000000AA' : '0x4AAAAAAG7i4bZvL0D4SZzf';
+---
+<section class="contact wrap">
+  <div class="heading">
+    <h1>{en ? 'How can we help?' : '무엇을 도와드릴까요?'}</h1>
+    <p>{en ? 'Send a question or share an idea.' : '궁금한 점이나 개선 의견을 들려주세요.'}</p>
+    <a href={'mailto:' + studio.email}>{studio.email}</a>
+  </div>
+  <form id="contact-form" action="/api/contact" method="post" enctype="multipart/form-data">
+    <div class="pair">
+      <label>{en ? 'App' : '앱'}
+        <span class="picker">
+          <img hidden width="26" height="26" alt="" id="app-icon" />
+          <select name="app" required>
+            <option value="" disabled selected>{en ? 'Choose an app' : '앱 선택'}</option>
+            {items.map(item => <option value={item.slug} data-icon={item.icon}>{item.name}</option>)}
+            <option value="general">{en ? 'General inquiry' : '스튜디오 일반 문의'}</option>
+          </select>
+        </span>
+      </label>
+      <label>{en ? 'Topic' : '문의 유형'}
+        <select name="category" required>
+          <option value="" disabled selected>{en ? 'Choose a topic' : '유형 선택'}</option>
+          {Object.entries(categories).map(([key, labels]) => <option value={key}>{labels[en ? 1 : 0]}</option>)}
+        </select>
+      </label>
+    </div>
+    <label id="device" class="check" hidden><input type="checkbox" checked />
+      <span>{en ? 'Include app details' : '앱 정보 함께 보내기'} · <span id="info"></span></span>
+    </label>
+    <label>{en ? 'Message' : '문의 내용'}
+      <textarea required name="message" rows="5" maxlength="3000" placeholder={en ? 'What happened, or what could we improve?' : '어떤 점이 불편했는지, 어떤 기능이 필요한지 알려주세요.'}></textarea>
+    </label>
+    <div class="file">
+      <label class="attach"><span aria-hidden="true">＋</span>{en ? 'Add screenshot (optional)' : '스크린샷 첨부 (선택)'}
+        <input type="file" accept="image/png,image/jpeg,image/webp" />
+      </label>
+      <button type="button" id="remove" hidden>{en ? 'Remove' : '삭제'}</button>
+      <small aria-live="polite">{en ? 'One JPG, PNG or WebP up to 8 MB. Hide personal information.' : 'JPG, PNG, WebP 한 장 · 최대 8MB. 개인정보는 가려 주세요.'}</small>
+    </div>
+    <label>{en ? 'Reply email (optional)' : '답변 받을 이메일 (선택)'}
+      <input type="email" name="email" autocomplete="email" maxlength="254" placeholder={en ? 'Leave blank if you don’t need a reply' : '답변이 필요할 때만 입력해 주세요.'}/>
+    </label>
+    <details>
+      <summary>{en ? 'How we use and transfer your data' : '개인정보 수집·이용 및 국외 이전 안내'}</summary>
+      <ContactPrivacy en={en} />
+    </details>
+    <input type="hidden" name="notice" value={notice} />
+    <div>
+      <label class="check"><input required name="consent" type="checkbox" value="yes" />{en ? 'I agree to the collection and use of my information.' : '개인정보 수집·이용에 동의합니다.'}</label>
+      <label class="check"><input required name="transfer" type="checkbox" value="yes" />{en ? 'I agree to the international transfers described above.' : '개인정보 국외 이전에 동의합니다.'}</label>
+    </div>
+    <div class="cf-turnstile" data-sitekey={sitekey} data-action="contact" data-appearance="interaction-only" data-size="flexible" data-language={en ? 'en' : 'ko'}></div>
+    <p id="contact-error" role="alert" tabindex="-1" hidden></p>
+    <button class="button primary" type="submit" disabled>{en ? 'Send message' : '문의 보내기'}</button>
+    <noscript>{en ? 'Enable JavaScript or email us.' : '자바스크립트를 켜거나 이메일로 문의해 주세요.'}</noscript>
+  </form>
+  <div id="sent" tabindex="-1" role="status" hidden>
+    <h2>{en ? 'Message received' : '문의를 접수했어요.'}</h2>
+    <p>{en ? 'Keep this reference number.' : '다시 문의하실 때 이 접수 번호를 알려 주세요.'}</p>
+    <code></code>
+    <a class="button" href={en ? '/en/contact/' : '/contact/'}>{en ? 'New message' : '새 문의 작성'}</a>
+  </div>
+</section>
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script>
+  import { deviceInfo, maxBytes } from '../../contact/options.mjs';
+  const form = document.querySelector<HTMLFormElement>('#contact-form')!;
+  const en = document.documentElement.lang === 'en';
+  const params = new URLSearchParams(location.search);
+  const app = form.querySelector<HTMLSelectElement>('[name=app]')!;
+  const icon = form.querySelector<HTMLImageElement>('#app-icon')!;
+  const device = form.querySelector<HTMLLabelElement>('#device')!;
+  const include = device.querySelector('input')!;
+  const info = deviceInfo(params);
+  const initial = params.get('app');
+  const langLink = document.querySelector<HTMLAnchorElement>('a.language')!;
+  const message = form.querySelector('textarea')!;
+  const fileInput = form.querySelector<HTMLInputElement>('[type=file]')!;
+  const hint = form.querySelector('small')!;
+  const originalHint = hint.textContent;
+  const remove = form.querySelector<HTMLButtonElement>('#remove')!;
+  const send = form.querySelector<HTMLButtonElement>('[type=submit]')!;
+  const error = form.querySelector<HTMLElement>('#contact-error')!;
+  const sent = document.querySelector<HTMLElement>('#sent')!;
+  const label = send.textContent;
+  const id = crypto.randomUUID();
+  const tech = ['platform', 'version', 'build'].filter(key => {
+    const value = params.get(key);
+    return value && deviceInfo(new URLSearchParams({ [key]: value }));
+  });
+  if (initial && Array.from(app.options).some(o => o.value === initial)) app.value = initial;
+  function update() {
+    const src = app.selectedOptions[0]?.dataset.icon;
+    icon.hidden = !src;
+    if (src) icon.src = src;
+    device.hidden = !src || !info || initial !== app.value;
+    form.querySelector('#info')!.textContent = device.hidden ? '' : info;
+    const url = new URL(langLink.href);
+    if (app.value) url.searchParams.set('app', app.value);
+    for (const key of tech) {
+      url.searchParams.delete(key);
+      if (!device.hidden && include.checked && params.has(key)) url.searchParams.set(key, params.get(key)!);
+    }
+    langLink.href = url.href;
+  }
+  update();
+  app.onchange = include.onchange = update;
+  message.oninput = () => message.setCustomValidity('');
+  fileInput.onchange = () => {
+    const file = fileInput.files?.[0];
+    remove.hidden = !file;
+    hint.textContent = file ? file.name : originalHint;
+    fileInput.setCustomValidity(file && (file.size > 8*1024*1024 || !['image/jpeg','image/png','image/webp'].includes(file.type))
+      ? (en ? 'Choose a JPG, PNG or WebP up to 8 MB.' : '8MB 이하의 JPG, PNG, WebP 파일을 선택해 주세요.') : '');
+    fileInput.reportValidity();
+  };
+  remove.onclick = () => {
+    fileInput.value = '';
+    fileInput.dispatchEvent(new Event('change'));
+    fileInput.focus();
+  };
+  async function screenshot(file: File) {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, 1920 / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    const ctx = canvas.getContext('2d')!;
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+    const jpg = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/jpeg', .84));
+    if (!jpg || jpg.size > maxBytes) throw new Error();
+    return jpg;
+  }
+  send.disabled = false;
+  form.onsubmit = async e => {
+    e.preventDefault();
+    if (send.disabled) return;
+    if (!message.value.trim()) {
+      message.setCustomValidity(en ? 'Enter your message.' : '문의 내용을 입력해 주세요.');
+      message.reportValidity();
+      return;
+    }
+    const data = new FormData(form);
+    const file = fileInput.files?.[0];
+    data.set('id', id);
+    if (!device.hidden && include.checked) for (const key of tech) {
+      if (params.has(key)) data.set(key, params.get(key)!);
+    }
+    error.hidden = true;
+    send.disabled = true;
+    send.textContent = en ? 'Sending…' : '보내는 중…';
+    let failure = en ? 'Wait for verification or reload the page.' : '자동 접속 확인이 끝날 때까지 기다리거나 새로고침해 주세요.';
+    try {
+      if (!data.get('cf-turnstile-response')) throw new Error();
+      if (file) {
+        failure = en ? 'Could not process this image. Choose a different screenshot.' : '이미지를 처리할 수 없어요. 다른 사진을 선택해 주세요.';
+        data.set('screenshot', await screenshot(file), 'screenshot.jpg');
+      }
+      failure = en ? 'Could not send. Try again or email contact@sanbal.me.' : '보내지 못했어요. 다시 시도하거나 contact@sanbal.me로 문의해 주세요.';
+      const res = await fetch(form.action, { method: 'POST', body: data, signal: AbortSignal.timeout(25000) });
+      if (res.status === 403) failure = en ? 'Verification expired. Verify again and retry.' : '자동 접속 확인이 만료됐어요. 인증 후 다시 보내 주세요.';
+      if (!res.ok || (await res.json()).id !== id) throw new Error();
+      sent.querySelector('code')!.textContent = id;
+      form.reset();
+      form.hidden = true;
+      sent.hidden = false;
+      sent.focus();
+    } catch {
+      error.textContent = failure;
+      error.hidden = false;
+      error.focus();
+      if (data.get('cf-turnstile-response')) {
+        const { turnstile } = window as Window & { turnstile?: { reset(): void } };
+        turnstile?.reset();
+      }
+    } finally {
+      send.disabled = false;
+      send.textContent = label;
+    }
+  };
+</script>
+<style>
+  .contact { display:grid; grid-template-columns: 1fr minmax(0, 1.36fr); gap: clamp(32px,6vw,100px); max-width: 1190px; padding-block:clamp(36px,6vw,96px) 20px; }
+  .heading p, #sent p { color:var(--muted); margin:14px 0 8px; font-size:17px; }
+  .heading a, details :global(a), #remove { text-decoration:underline; text-underline-offset:4px; }
+  form, label { display:grid; gap:10px; min-width:0; }
+  form { gap:24px; }
+  label, summary { font-weight:550; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  select, textarea, [type=email] { background:var(--surface); color:var(--ink); font:inherit; font-weight:400; font-size:16px; border-radius:14px; padding:14px 16px; border:1px solid var(--rule); width:100%; min-width:0; }
+  select { height:54px; cursor:pointer; }
+  textarea { resize:vertical; min-height:136px; }
+  ::placeholder, small { color:var(--muted); }
+  .picker { position:relative; }
+  #app-icon { position:absolute; top:14px; left:14px; border-radius:6px; pointer-events:none; }
+  #app-icon:not([hidden]) + select { padding-left:48px; }
+  .check, .attach { display:flex; align-items:center; min-height:44px; gap:10px; cursor:pointer; font-weight:400; }
+  [type=checkbox] { width:20px; height:20px; margin:0; accent-color:var(--ink); flex:none; }
+  #device { margin-block:-18px -12px; color:var(--muted); font-size:15px; }
+  .attach { position:relative; border:1px solid var(--rule); padding:8px 16px; border-radius:28px; display:inline-flex; }
+  .attach:focus-within { outline:2px solid; }
+  .attach span { font-size:21px; }
+  [type=file] { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+  #remove { margin-left:16px; min-height:44px; }
+  small { display:block; margin-top:8px; font-size:14px; overflow-wrap:anywhere; }
+  details { border-top:1px solid var(--rule); padding-top:20px; margin-bottom:-12px; }
+  summary { cursor:pointer; padding-block:6px; }
+  details :global(p) { color:var(--muted); margin-top:14px; font-size:15px; }
+  .cf-turnstile { margin-block:-12px; }
+  .primary { justify-content:center; min-height:54px; }
+  .primary:disabled { opacity:.55; cursor:wait; }
+  #sent code { display:block; margin-block:12px 24px; }
+  #contact-error { font-weight:600; }
+  @media (max-width:840px) { .contact { grid-template-columns:minmax(0,1fr); max-width:630px; } }
+  @media (max-width:540px) { .pair { grid-template-columns:minmax(0,1fr); gap:20px; } .heading p { font-size:16px; } }
+</style>
